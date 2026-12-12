@@ -89,5 +89,7 @@ html=html.replace('__PLATFORM_JS__',(ROOT/'src/platform.js').read_text(encoding=
 for token,path in [('__LAYOUT_SHELL__','src/layout-shell.html'),('__OVERVIEW__','src/overview.html'),('__LAYOUT_CSS__','src/layout.css'),('__NAVIGATION_JS__','src/navigation.js')]:
     assert html.count(token)==1
     html=html.replace(token,(ROOT/path).read_text(encoding='utf-8'))
+assert html.count('__SCORE_JS__')==1
+html=html.replace('__SCORE_JS__',(ROOT/'src/scoring.js').read_text(encoding='utf-8'))
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 print('Built index.html')

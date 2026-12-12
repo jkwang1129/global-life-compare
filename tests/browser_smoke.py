@@ -13,7 +13,7 @@ with sync_playwright() as p:
  page.locator('#ctRanking button[data-city="melbourne"]').click();assert '600' in page.locator('#ctDetail').inner_text()
  page.locator('#ctDetail button[data-use="B"]').click();assert page.locator('#ctB').input_value()=='melbourne';page.locator('#ctB').select_option('sydney');assert '780' in page.locator('#ctCompareEvidence').inner_text()
  page.locator('#ctSwap').click();assert page.locator('#ctA').input_value()=='sydney';page.locator('#ctB').select_option('auckland');assert '不适用' in page.locator('#ctCompareEvidence').inner_text()
- page.locator('#ctPreset').select_option('career');page.locator('#ctPreset').select_option('personal');page.locator('#ctWeights').evaluate("el=>el.closest('details').open=true");page.locator('#ctWeights input').first.fill('50');assert page.locator('#ctPreset').input_value()=='custom';page.locator('#ctReset').click();assert page.locator('#ctPreset').input_value()=='personal'
+ page.locator('#ctModel').select_option('legacy');page.locator('#ctPreset').select_option('career');page.locator('#ctPreset').select_option('personal');page.locator('#ctWeights').evaluate("el=>el.closest('details').open=true");page.locator('#ctWeights input').first.fill('50');assert page.locator('#ctPreset').input_value()=='custom';page.locator('#ctReset').click();assert page.locator('#ctPreset').input_value()=='personal';page.locator('#ctModel').select_option('unified')
  for val in page.locator('#ctMetric option').evaluate_all('(els)=>els.map(e=>e.value)'):
   page.locator('#ctMetric').select_option(val);assert page.locator('#ctMetricDetail .notice').count()==1
  page.locator('#ctMetric').select_option('swe_jobs');assert '尚未采集' in page.locator('#ctMetricDetail').inner_text()

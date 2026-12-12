@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict');
+const {evaluate,mapping}=require('../src/scoring.js');
+const weights=[8,5,10,15,7,5,3,4,1,9,2,2,5,3,5,1,7,8];
+const n=[4,4,3,2,2,3,5,5,5,3,3,3,5,5,3,5,3,3],l=[5,3,5,5,5,5];
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' != '+b);
+const r=evaluate(n,l,weights);
+near(r.nationalScore,65);near(r.score,66.2);near(r.delta,1.2);
+assert.equal(r.rows.length,18);
+assert.equal(new Set(Object.values(mapping)).size,6);
+assert.equal(r.rows.filter(x=>x.local===null).length,12);
+for(const row of r.rows){near(row.contribution,row.score*row.weight/5);if(row.local===null)near(row.score,n[row.dimension]);else near(row.score,(row.national+row.local)/2);}
+near(r.rows.reduce((s,x)=>s+x.weight,0),100);
+near(evaluate(n,l,weights,0).score,65);
+near(evaluate(n,l,weights,1).score,67.4);
+near(evaluate(n,l,weights.map(x=>x*2)).score,r.score);
+const sole=Array(18).fill(0);sole[3]=1;
+near(evaluate(n,l,sole).score,40);
+near(evaluate(Array(18).fill(5),Array(6).fill(5),weights).score,100);
+near(evaluate(Array(18).fill(1),Array(6).fill(1),weights).score,20);
+for(const args of [[n,l,Array(18).fill(0)],[n,l.slice(1),weights],[n,l,weights,-.1],[n,l,weights,1.1],[n,l,weights.map(()=>-1)]])assert.throws(()=>evaluate(...args));
+console.log('PASS: unified score, proxy mapping, weights, boundaries and contributions');
