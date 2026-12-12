@@ -91,5 +91,8 @@ for token,path in [('__LAYOUT_SHELL__','src/layout-shell.html'),('__OVERVIEW__',
     html=html.replace(token,(ROOT/path).read_text(encoding='utf-8'))
 assert html.count('__SCORE_JS__')==1
 html=html.replace('__SCORE_JS__',(ROOT/'src/scoring.js').read_text(encoding='utf-8'))
+assert html.count('__SOCIAL_JS__')==1
+assert len(data['socialIntegration']['dimensions'])==8 and sum(m[1] for m in data['socialIntegration']['dimensions'])==100
+html=html.replace('__SOCIAL_JS__',(ROOT/'src/social.js').read_text(encoding='utf-8'))
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 print('Built index.html')

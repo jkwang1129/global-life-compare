@@ -1,0 +1,10 @@
+const a=require('node:assert/strict'),{evaluate,weights:w}=require('../src/social.js');
+a.equal(w.reduce((x,y)=>x+y,0),100);
+a.equal(evaluate(Array(8).fill(null),w,4).score,4);
+a.equal(evaluate(Array(8).fill(2),w,4).score,2);
+a.equal(evaluate([1,2,3,4,5,4,3,null],w,4).complete,false);
+a.equal(evaluate([1,2,3,4,5,4,3,null],[20,15,15,15,10,10,10,0],4).complete,true);
+a.equal(evaluate(Array(8).fill(null),w,4).coverage,0);
+a.throws(()=>evaluate(Array(8).fill(0),w,4));
+a.throws(()=>evaluate(Array(8).fill(3),Array(8).fill(0),4));
+console.log('PASS social model');

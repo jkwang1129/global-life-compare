@@ -5087,5 +5087,101 @@
   "v2Update": {
     "seeded": "2026-12-12",
     "note": "仅本次新增指标核对；既有指标仍保留各自来源与年份。"
+  },
+  "socialIntegration": {
+    "version": 1,
+    "reviewed": "2026-12-12",
+    "dimensions": [
+      [
+        "种族歧视发生率",
+        20,
+        "同口径族裔歧视经历；低发生率对应高分"
+      ],
+      [
+        "职场平等待遇",
+        15,
+        "同等资历的招聘、薪酬和待遇"
+      ],
+      [
+        "管理层晋升障碍",
+        15,
+        "控制资历后的晋升机会差距；低障碍对应高分"
+      ],
+      [
+        "社会归属感",
+        15,
+        "接纳、归属与社会支持"
+      ],
+      [
+        "语言融入难度",
+        10,
+        "中英文工作、医疗、行政和社交可用性"
+      ],
+      [
+        "华人社区成熟度",
+        10,
+        "社区网络和支持；人口占比仅为背景"
+      ],
+      [
+        "公民权利与制度平等",
+        10,
+        "按实际合法居留身份核查权利和救济"
+      ],
+      [
+        "地缘政治身份风险",
+        5,
+        "有证据的国籍相关限制与敌意；低风险对应高分"
+      ]
+    ],
+    "evidence": [
+      [
+        "CAN",
+        "61.4%",
+        "2015–2020",
+        "加拿大华人群体；报告歧视（不限于族裔原因）",
+        "Statistics Canada",
+        "https://www150.statcan.gc.ca/n1/pub/89-657-x/89-657-x2026001-eng.htm"
+      ],
+      [
+        "CAN",
+        "43.9%",
+        "2015–2020",
+        "加拿大华人群体；报告基于种族或肤色的歧视",
+        "Statistics Canada",
+        "https://www150.statcan.gc.ca/n1/pub/89-657-x/89-657-x2026001-eng.htm"
+      ],
+      [
+        "NZL",
+        "14.5%",
+        "2023/24，过去12个月",
+        "15岁以上亚裔（非华人专属）；报告种族歧视，对照组6.3%",
+        "NZ Ministry of Health",
+        "https://www.health.govt.nz/publications/racial-discrimination-202324-new-zealand-health-survey"
+      ],
+      [
+        "NLD",
+        "约一半",
+        "2024年发表",
+        "荷兰华裔受访者；报告经历歧视",
+        "University of Amsterdam",
+        "https://www.uva.nl/en/news/2024/half-of-dutch-people-of-chinese-background-experience-discrimination"
+      ],
+      [
+        "AUS",
+        "35%",
+        "2022年，过去12个月",
+        "华裔澳洲居民；因华人背景受到不同或较差对待",
+        "Lowy Institute",
+        "https://publications.lowyinstitute.org/features/chinese-communities/topics/belonging-and-community"
+      ],
+      [
+        "SGP",
+        "73.9%",
+        "2026年6月底",
+        "新加坡居民（公民及PR）；华人占比，非社会地位",
+        "Singapore Department of Statistics",
+        "https://www.singstat.gov.sg/publication-resources/population-trends-2026"
+      ]
+    ]
   }
 }

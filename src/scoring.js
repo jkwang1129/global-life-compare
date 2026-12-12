@@ -1,6 +1,6 @@
-/* Shared 18-dimension scenario model. Local proxies refine six dimensions, not independent extra weights. */
+/* Shared 18-dimension scenario model. Local proxies refine five dimensions, not independent extra weights. */
 const GLCScore=(function model(){
- const mapping=Object.freeze({0:0,5:1,7:2,8:4,10:5,13:3});
+ const mapping=Object.freeze({0:0,5:1,7:2,8:4,10:5});
  const fraction=.5;
  const valid=(a,n,min,max)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isFinite(v)&&v>=min&&v<=max);
  function evaluate(national,local,weights,share=fraction){

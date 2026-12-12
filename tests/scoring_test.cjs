@@ -6,8 +6,8 @@ const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' != '+b);
 const r=evaluate(n,l,weights);
 near(r.nationalScore,65);near(r.score,66.2);near(r.delta,1.2);
 assert.equal(r.rows.length,18);
-assert.equal(new Set(Object.values(mapping)).size,6);
-assert.equal(r.rows.filter(x=>x.local===null).length,12);
+assert.equal(new Set(Object.values(mapping)).size,5);
+assert.equal(r.rows.filter(x=>x.local===null).length,13);
 for(const row of r.rows){near(row.contribution,row.score*row.weight/5);if(row.local===null)near(row.score,n[row.dimension]);else near(row.score,(row.national+row.local)/2);}
 near(r.rows.reduce((s,x)=>s+x.weight,0),100);
 near(evaluate(n,l,weights,0).score,65);
