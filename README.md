@@ -1,4 +1,4 @@
-# Global Life Compare · V1.3.0
+# Global Life Compare · V1.4.0
 
 面向长期工作、定居和退休的19地、63城交互式比较工具。纯静态 HTML/CSS/JavaScript，无后端、无 API Key、无第三方运行时依赖。
 
@@ -7,6 +7,15 @@
 - 本地：双击 `index.html` 即可使用（原始数据和脚本已内嵌；外部来源链接需要联网）。
 - GitHub Pages：把本项目的文件和目录放入原仓库根目录，提交至 `main`，保持 Settings → Pages → Deploy from a branch → `main` / `(root)`。已有 Pages 配置无需重新设置。
 - V1.0 文件无需保留在部署根目录，但建议在 Git 中保存上一版本的 commit/tag，便于回退。
+
+## V1.4 新功能
+
+- 63城均可模拟，支持从 V1.3 双城现金流导入税后年收入、年支出、工时、通勤、汇率；手动调整初始资产、退休年龄和退休现金收入。
+- 共享起始与结束年龄（默认25–85岁），两套独立退休年龄、分段实际税后工资增长、实际费用增长、通胀、名义净投资收益、债务利率和退休费用比例。
+- 逐年追踪名义/实际净资产、收入支出、结余、退休时资产、期末资产、首次赤字与负余额。
+- 计算年度及累计工作、通勤、睡眠、必要事务和自由时间；时间预算不可超过每年8760小时。
+- 7种可切换曲线、退休年龄标记、任意年龄滑块、双城差值、JSON及逐年CSV导出。不同币种缺汇率时资产曲线使用独立刻度，不直接比较金额。
+- 默认参数为示例而非市场预测；退休收入默认0，未自动套用任何养老金、未来税率或移民资格。
 
 ## V1.3 新功能
 - 63座城市均可手动输入 offer、现金奖金、个人税费、租金、食品、公共事业、交通、医疗、娱乐等成本，并对比两个方案。
@@ -53,6 +62,9 @@ src/index.template.html   # V1.0 界面 + V1.1 UI 模板
 src/evidence.js           # 指标检索、排序、对比、导出
 src/cities.js             # 城市筛选、评分、对比、证据及导出
 src/finance.js            # V1.3 现金流计算及双城交互
+src/lifetime.js           # V1.4 逐年模拟核心及交互
+tests/lifetime_test.cjs   # V1.4 核心计算断言
+tests/lifetime_browser.py # V1.4 UI 回归脚本
 data/finance.json         # 薪资参考、税率、示例与货币映射
 tests/finance_test.cjs    # Node 核心计算回归测试
 tests/finance_browser.py  # Playwright UI 回归测试（需本地运行）
@@ -69,7 +81,7 @@ scripts/build.py          # 标准库构建及基础数据校验
 | V1.1 | 细分指标与来源、首批原始数值 | 已完成基础版；数据仍待补齐 |
 | V1.2 | 各国主要城市对比 | 已完成基础版；城市数据待补齐 |
 | V1.3 | SWE薪资、税后收入与生活成本计算器 | 基础版完成；薪资及税务覆盖待扩充 |
-| V1.4 | 终身工作时间、自由时间及财富模拟 | 待开发 |
+| V1.4 | 终身工作时间、自由时间及财富模拟 | 基础版完成；确定性情景模型 |
 | V1.5 | 技术移民及永久居留路径 | 待开发 |
 | V1.6 | 失业、疾病及退休压力测试 | 待开发 |
 | V2.0 | 官方数据更新、历史趋势、个人档案 | 待开发 |
@@ -92,3 +104,13 @@ node tests/finance_test.cjs
 python tests/finance_browser.py
 ```
 浏览器测试脚本已提供，本次未实际运行 Chromium UI 回归，不宣称已通过浏览器验收。
+
+### V1.4 验证
+已执行核心模拟断言、全部嵌入脚本语法及 JSON 校验、旧版脚本和数据保持检查。新增可复现测试：
+
+```bash
+python scripts/build.py
+node tests/lifetime_test.cjs
+python tests/lifetime_browser.py
+```
+实际 Python 构建、Chromium 回归和线上 Pages 验收尚未执行；浏览器测试需要 Playwright 与 Chromium。

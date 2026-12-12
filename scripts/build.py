@@ -48,5 +48,7 @@ for t in finance['tax'].values():
 assert html.count('__FINANCE_DATA__')==html.count('__FINANCE_JS__')==1
 finance_payload=json.dumps(finance,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 html=html.replace('__FINANCE_DATA__',finance_payload).replace('__FINANCE_JS__',(ROOT/'src/finance.js').read_text(encoding='utf-8'))
+assert html.count('__LIFETIME_JS__')==1
+html=html.replace('__LIFETIME_JS__',(ROOT/'src/lifetime.js').read_text(encoding='utf-8'))
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 print('Built index.html')
