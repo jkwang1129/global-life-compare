@@ -1,0 +1,4509 @@
+{
+  "version": "1.1.0",
+  "reviewed": "2026-12-12",
+  "countryCodes": [
+    "CHN",
+    "HKG",
+    "TWN",
+    "SGP",
+    "MYS",
+    "USA",
+    "CAN",
+    "GBR",
+    "AUS",
+    "NZL",
+    "IRL",
+    "NLD",
+    "DEU",
+    "CHE",
+    "DNK",
+    "SWE",
+    "NOR",
+    "FIN",
+    "LUX"
+  ],
+  "sources": {
+    "hours": {
+      "name": "OECD · Average annual hours actually worked per worker",
+      "url": "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.ELS.SAE&df%5Bid%5D=DSD_HW%40DF_AVG_ANN_HRS_WKD&df%5Bvs%5D=1.0&pd=2025%2C2025&vw=tb",
+      "note": "就业人口平均；跨国统计方法及兼职占比不同。"
+    },
+    "wages": {
+      "name": "OECD · Taxing Wages 2026, Table 3.10",
+      "url": "https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html",
+      "note": "平均工资、单身无孩、PPP USD；税后值为模型结果，不是SWE薪资。"
+    },
+    "health": {
+      "name": "OECD · Health at a Glance 2025, Tables 1.2–1.4",
+      "url": "https://www.oecd.org/en/publications/health-at-a-glance-2025_8f9e3f98-en/full-report/indicator-overview-country-dashboards-and-major-trends_368ac397.html",
+      "note": "各表参考年及例外见脚注。"
+    },
+    "pension": {
+      "name": "OECD · Pensions at a Glance 2025, Table 4.4",
+      "url": "https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/net-pension-replacement-rates_a7a9e376.html",
+      "note": "2024制度参数下完整职业生涯的模型结果，非现有退休人员实领金额。"
+    },
+    "well": {
+      "name": "OECD · Well-being Data Monitor",
+      "url": "https://www.oecd.org/en/data/tools/well-being-data-monitor.html",
+      "note": "跨国福祉统计与调查；覆盖依指标而异。"
+    },
+    "house": {
+      "name": "OECD · Affordable Housing Database",
+      "url": "https://www.oecd.org/en/data/datasets/oecd-affordable-housing-database.html",
+      "note": "住房成本、质量与住房政策；城市租金另需本地数据。"
+    },
+    "ilo": {
+      "name": "ILO · ILOSTAT",
+      "url": "https://ilostat.ilo.org/data/",
+      "note": "全球劳动统计目录；部分数据来自国家调查或模型。"
+    },
+    "wdi": {
+      "name": "World Bank · World Development Indicators",
+      "url": "https://datatopics.worldbank.org/world-development-indicators/",
+      "note": "跨国经济社会数据；部分地区缺失，需本地统计补齐。"
+    },
+    "who": {
+      "name": "WHO · Universal health coverage / financial protection",
+      "url": "https://www.who.int/health-topics/universal-health-coverage/financial-protection",
+      "note": "医疗财务风险保障；具体资格以当地制度为准。"
+    },
+    "itu": {
+      "name": "ITU · DataHub",
+      "url": "https://datahub.itu.int/about/",
+      "note": "通信网络覆盖、互联网使用与价格。"
+    },
+    "wjp": {
+      "name": "World Justice Project · Rule of Law Index",
+      "url": "https://worldjusticeproject.org/rule-of-law-index/",
+      "note": "独立调查型法治指数，非官方政府统计；部分地区未覆盖。"
+    },
+    "wgi": {
+      "name": "World Bank · Worldwide Governance Indicators",
+      "url": "https://www.worldbank.org/en/publication/worldwide-governance-indicators",
+      "note": "感知型治理指标；不等同于客观法律条文。"
+    },
+    "unodc": {
+      "name": "UNODC · Intentional homicide data",
+      "url": "https://data.unodc.org/datareport/hom-victim",
+      "note": "故意杀人统计；各地报案和定义仍需核对。"
+    },
+    "undp": {
+      "name": "UNDP · Human Development Data Center",
+      "url": "https://hdr.undp.org/data-center",
+      "note": "人类发展与长期生活指标。"
+    }
+  },
+  "metrics": [
+    {
+      "id": "unemployment",
+      "dimension": 0,
+      "label": "总体失业率",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "ilo",
+        "wdi"
+      ],
+      "definition": "失业人数占劳动力比例；不能替代IT求职难度。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "junior_jobs",
+      "dimension": 0,
+      "label": "初级SWE有效岗位",
+      "unit": "个/月",
+      "direction": "high",
+      "scope": "代表城市",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "近30天去重且接受0–2年经验的岗位；需本地招聘样本。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "job_competition",
+      "dimension": 0,
+      "label": "初级岗位竞争",
+      "unit": "人/岗",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "同口径有效申请人数除以岗位数；需招聘平台或雇主样本。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "reemployment",
+      "dimension": 0,
+      "label": "再就业时间",
+      "unit": "月",
+      "direction": "low",
+      "scope": "职业群体",
+      "sources": [
+        "ilo",
+        "well"
+      ],
+      "definition": "失业到下一份工作中位时长；需职业分组调查。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "older_employment",
+      "dimension": 0,
+      "label": "55–64岁就业率",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "该年龄就业人数占同年龄人口比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "salary_growth",
+      "dimension": 1,
+      "label": "SWE实际薪资增长",
+      "unit": "%/年",
+      "direction": "high",
+      "scope": "职业群体",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "扣除通胀的同资历纵向薪资增长；需职业追踪。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "senior_pay",
+      "dimension": 1,
+      "label": "资深SWE薪资中位数",
+      "unit": "当地币/年",
+      "direction": "context",
+      "scope": "职业群体",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "按5–10年经验、基础薪资和总包分别采集；V1.3细化。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "industry_diversity",
+      "dimension": 1,
+      "label": "技术岗位行业多样性",
+      "unit": "指数",
+      "direction": "high",
+      "scope": "代表城市",
+      "sources": [
+        "ilo",
+        "wdi"
+      ],
+      "definition": "按行业岗位占比分布计算1-HHI；需岗位样本。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "promotion",
+      "dimension": 1,
+      "label": "晋升机会",
+      "unit": "%/年",
+      "direction": "high",
+      "scope": "职业群体",
+      "sources": [
+        "well"
+      ],
+      "definition": "年度获得职级晋升的员工比例；需企业样本。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "training",
+      "dimension": 1,
+      "label": "成人学习参与率",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "固定调查窗口参加教育或职业培训的成人占比。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "gross_ppp",
+      "dimension": 2,
+      "label": "平均工资税前年收入（PPP）",
+      "unit": "PPP USD/年",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "wages"
+      ],
+      "definition": "单身无孩、100%当地平均工资，购买力平价美元。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 73520,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 81745,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 82329,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 78815,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 56534,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 80970,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 92905,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 93985,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 106532,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 88454,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 66356,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 87722,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 73499,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 93203,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, gross",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "net_ppp",
+      "dimension": 2,
+      "label": "平均工资税后年收入（PPP）",
+      "unit": "PPP USD/年",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "wages"
+      ],
+      "definition": "同一税收模型的税后年收入；不等于可储蓄金额。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 55644,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 60811,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 63277,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 60275,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 44766,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 60643,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 67017,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 57634,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 87303,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 57205,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 51333,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 63052,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 50926,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 63385,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10, single no children 100% AW, net",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "net_ratio",
+      "dimension": 2,
+      "label": "平均工资税后保留比例",
+      "unit": "%",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "wages"
+      ],
+      "definition": "税后收入除以税前工资；不含所有生活成本或雇主缴费。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 75.7,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "CAN": {
+          "value": 74.4,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "GBR": {
+          "value": 76.9,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "AUS": {
+          "value": 76.5,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "NZL": {
+          "value": 79.2,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "IRL": {
+          "value": 74.9,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "NLD": {
+          "value": 72.1,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "DEU": {
+          "value": 61.3,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "CHE": {
+          "value": 82.0,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "DNK": {
+          "value": 64.7,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "SWE": {
+          "value": 77.4,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "NOR": {
+          "value": 71.9,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "FIN": {
+          "value": 69.3,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        },
+        "LUX": {
+          "value": 68.0,
+          "year": "2025",
+          "source": "wages",
+          "reference": "Table 3.10; 100 × net / gross",
+          "status": "derived",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "savings",
+      "dimension": 2,
+      "label": "同等生活水平年储蓄",
+      "unit": "PPP USD/年",
+      "direction": "high",
+      "scope": "个人情景",
+      "sources": [
+        "well",
+        "wages"
+      ],
+      "definition": "税后收入减可比必要支出；V1.3采集城市成本后计算。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "wealth",
+      "dimension": 2,
+      "label": "家庭净财富中位数",
+      "unit": "PPP USD",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "家庭资产减负债的中位数；家庭规模及定义需对齐。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "investment_tax",
+      "dimension": 2,
+      "label": "投资税费及资产可达性",
+      "unit": "制度",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "资本利得、股息及跨境资产规则；以当地税务机关为准。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "hours",
+      "dimension": 3,
+      "label": "人均年度实际工时",
+      "unit": "小时/年",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "hours"
+      ],
+      "definition": "全年总实际工时除以就业人数，含兼职；不宜直接视为SWE工时。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 1800,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 1687,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 1533,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 1633,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 1723,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 1639,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 1436,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 1332,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 1512,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 1369,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 1421,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 1386,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 1492,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 1459,
+          "year": "2025",
+          "source": "hours",
+          "reference": "2025 · total employment",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "fulltime_hours",
+      "dimension": 3,
+      "label": "全职SWE实际周工时",
+      "unit": "小时/周",
+      "direction": "low",
+      "scope": "职业群体",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "全职SWE实际工时，包含加班；需职业分组数据。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "long_hours",
+      "dimension": 3,
+      "label": "长工时就业者占比",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "well",
+        "ilo"
+      ],
+      "definition": "采用固定阈值（例如每周50小时及以上）及一致人口分母。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "leave",
+      "dimension": 3,
+      "label": "法定最低带薪年假",
+      "unit": "工作日/年",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "成熟全职雇员五天工作制，不含法定公共假日；需核对劳动法。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "commute",
+      "dimension": 3,
+      "label": "通勤往返耗时",
+      "unit": "分钟/日",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "代表居住区至办公区实际双程通勤时间；V1.2细化。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "disconnect",
+      "dimension": 3,
+      "label": "离线权与下班边界",
+      "unit": "制度/调查",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "ilo",
+        "well"
+      ],
+      "definition": "制度保护、实际非工时联络频率分开记录。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "job_quality",
+      "dimension": 4,
+      "label": "工作压力/工作紧张度",
+      "unit": "%",
+      "direction": "low",
+      "scope": "职业群体",
+      "sources": [
+        "well"
+      ],
+      "definition": "工作要求超过资源的员工占比，需统一问卷。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "employment_protection",
+      "dimension": 4,
+      "label": "解雇程序与保护",
+      "unit": "制度",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "通知、解雇条件、赔偿及申诉规则；不能简单用单一数值概括。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "autonomy",
+      "dimension": 4,
+      "label": "工作自主性",
+      "unit": "%",
+      "direction": "high",
+      "scope": "职业群体",
+      "sources": [
+        "well"
+      ],
+      "definition": "对时间、工作方式有一定控制权的员工占比。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "collective",
+      "dimension": 4,
+      "label": "集体谈判覆盖率",
+      "unit": "%",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "受集体协议覆盖的雇员比例；不直接等于个人体验。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "discrimination_work",
+      "dimension": 4,
+      "label": "职场歧视经历",
+      "unit": "%",
+      "direction": "low",
+      "scope": "职业群体",
+      "sources": [
+        "ilo",
+        "well"
+      ],
+      "definition": "在一致调查周期及样本中报告职场歧视的比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "rent_burden",
+      "dimension": 5,
+      "label": "一卧整租税后收入比",
+      "unit": "%",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "house"
+      ],
+      "definition": "月租除以目标岗位月税后收入；统一通勤区间与房型。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "price_income",
+      "dimension": 5,
+      "label": "房价收入比",
+      "unit": "倍",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "house"
+      ],
+      "definition": "典型住宅价格除以家庭年度收入；记录房型及口径。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "space",
+      "dimension": 5,
+      "label": "人均住宅空间",
+      "unit": "平方米/人",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "house"
+      ],
+      "definition": "住宅面积除以居住人数，需一致面积定义。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "thermal",
+      "dimension": 5,
+      "label": "保温与住房质量",
+      "unit": "%/制度",
+      "direction": "context",
+      "scope": "代表城市",
+      "sources": [
+        "house"
+      ],
+      "definition": "潮湿、无法保暖、拥挤等指标分别采集，不混成一个数值。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "tenant",
+      "dimension": 5,
+      "label": "租客权益与租期稳定性",
+      "unit": "制度",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "house"
+      ],
+      "definition": "涨租规则、解约、押金、续租保护；当地住房部门核验。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "price_level",
+      "dimension": 6,
+      "label": "消费价格水平",
+      "unit": "指数",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "购买力平价与市场汇率的价格水平比，需记录消费篮子。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "food",
+      "dimension": 6,
+      "label": "每月食品杂货成本",
+      "unit": "当地币/月",
+      "direction": "context",
+      "scope": "代表城市",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "标准单身饮食篮子价格；需本地采价。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "utilities",
+      "dimension": 6,
+      "label": "每月水电网成本",
+      "unit": "当地币/月",
+      "direction": "context",
+      "scope": "代表城市",
+      "sources": [
+        "wdi",
+        "itu"
+      ],
+      "definition": "同房型、同用量，含固定费用；需当地账单或费率。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "services",
+      "dimension": 6,
+      "label": "人工服务价格篮子",
+      "unit": "当地币/月",
+      "direction": "context",
+      "scope": "代表城市",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "餐饮、理发、维修及家政固定次数；需当地采价。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "essential_ratio",
+      "dimension": 6,
+      "label": "必要支出占税后收入",
+      "unit": "%",
+      "direction": "low",
+      "scope": "个人情景",
+      "sources": [
+        "house",
+        "wages"
+      ],
+      "definition": "房租、食品、交通、医疗及水电网总额除以税后收入。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "transit_access",
+      "dimension": 7,
+      "label": "公共交通可达性",
+      "unit": "%",
+      "direction": "high",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "居住人口中步行至可靠公共交通的人口比例；需当地交通数据。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "carfree",
+      "dimension": 7,
+      "label": "无车通勤可行性",
+      "unit": "分钟/日",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "步行与公共交通到工作、采购、医疗的固定场景时间。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "internet",
+      "dimension": 7,
+      "label": "互联网使用率",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "itu",
+        "wdi"
+      ],
+      "definition": "使用互联网的人口比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "broadband",
+      "dimension": 7,
+      "label": "固定宽带可负担性",
+      "unit": "%收入",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "itu"
+      ],
+      "definition": "标准固定宽带套餐月价占月收入比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "accessibility",
+      "dimension": 7,
+      "label": "无障碍基础设施",
+      "unit": "%",
+      "direction": "high",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "公共交通站点与公共服务设施的无障碍覆盖，需本地数据。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "digital_services",
+      "dimension": 8,
+      "label": "政务数字化便利",
+      "unit": "制度/调查",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "wgi"
+      ],
+      "definition": "常用政务事项是否能线上独立完成；需实际流程测试。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "delivery",
+      "dimension": 8,
+      "label": "外卖与快递服务",
+      "unit": "分钟/费用",
+      "direction": "context",
+      "scope": "代表城市",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "固定地址、订单与时段的配送成本及时间；需本地样本。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "grocery_access",
+      "dimension": 8,
+      "label": "超市步行可达性",
+      "unit": "分钟",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "代表住宅到经济型超市的步行时间；V1.2细化。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "opening",
+      "dimension": 8,
+      "label": "营业时间便利性",
+      "unit": "小时/周",
+      "direction": "high",
+      "scope": "代表城市",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "固定生活服务篮子的营业时间；需本地核验。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "payment",
+      "dimension": 8,
+      "label": "日常支付便利",
+      "unit": "制度/调查",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "现金、银行卡及移动支付可用性；记录跨境居民限制。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "care_coverage",
+      "dimension": 9,
+      "label": "核心医疗服务资格覆盖率",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "health",
+        "who"
+      ],
+      "definition": "有资格获得核心医疗服务的人口比例，不等于新移民立即有资格。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 93,
+          "year": "2021–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 100,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 100,
+          "year": "2021–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 100,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 100,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 100,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 100,
+          "year": "2021–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 100,
+          "year": "2021–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 100,
+          "year": "2021–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 100,
+          "year": "2021–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 100,
+          "year": "2021–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 100,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 100,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 100,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · eligibility",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "care_satisfaction",
+      "dimension": 9,
+      "label": "优质医疗服务可及满意度",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "health"
+      ],
+      "definition": "对当地优质医疗服务可及性满意的人口比例，调查口径。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 75,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 50,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 61,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 71,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 63,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 65,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 83,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 81,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 89,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 86,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 75,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 80,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 61,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 86,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · satisfaction",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "care_finance",
+      "dimension": 9,
+      "label": "强制预付机制覆盖医疗支出",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "health",
+        "who"
+      ],
+      "definition": "由政府或强制保险等预付机制覆盖的医疗支出比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": {
+          "value": 70.3,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 81.5,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 72.8,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": null,
+        "IRL": {
+          "value": 76.6,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 82.7,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 85.9,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 67.5,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 83.3,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 86.1,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 85.7,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 81.0,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 85.6,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.4 · financial protection",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "unmet_care",
+      "dimension": 9,
+      "label": "未满足医疗需求比例",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "health"
+      ],
+      "definition": "因费用、距离或等待等而未获所需医疗服务的人口占比。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": {
+          "value": 9.1,
+          "year": "2018–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 4.5,
+          "year": "2018–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": null,
+        "NZL": null,
+        "IRL": {
+          "value": 2.9,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 0.6,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 0.8,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 1.3,
+          "year": "2018–2023（原表未逐国细分）",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 3.1,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 2.2,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 1.6,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 8.5,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 1.0,
+          "year": "2024",
+          "source": "health",
+          "reference": "Table 1.4 · service coverage",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "dimension": 9,
+      "label": "专科/择期诊疗等待",
+      "unit": "天",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "health"
+      ],
+      "definition": "分别记录转诊及常见择期手术的等待中位数；疾病类型需一致。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "catastrophic",
+      "dimension": 9,
+      "label": "灾难性医疗支出",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "who"
+      ],
+      "definition": "在统一阈值下因医疗支出导致财务困难的人口占比。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "pm25",
+      "dimension": 10,
+      "label": "人口暴露PM2.5",
+      "unit": "µg/m³",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "health",
+        "wdi"
+      ],
+      "definition": "人口加权细颗粒物暴露；本版为2020年历史截面，非实时空气质量。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 7.7,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 6.3,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 9.7,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 8.1,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 6.3,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 8.0,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 10.8,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 10.3,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 9.0,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 8.9,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 5.6,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 6.1,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 4.9,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 8.7,
+          "year": "2020",
+          "source": "health",
+          "reference": "Table 1.3 · air pollution",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "climate",
+      "dimension": 10,
+      "label": "气候舒适度",
+      "unit": "个人偏好",
+      "direction": "context",
+      "scope": "代表城市",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "按温湿度、极端冷热、日照及个人偏好评价。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "water",
+      "dimension": 10,
+      "label": "安全饮水可达性",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "使用安全管理饮水服务的人口比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "hazard",
+      "dimension": 10,
+      "label": "自然灾害暴露风险",
+      "unit": "风险/年",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "洪水、地震、山火等分项；需当地风险地图及住宅地址。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "green",
+      "dimension": 10,
+      "label": "绿地可达性",
+      "unit": "分钟",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "住宅步行至公共绿地的时间；需本地空间数据。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "life_expectancy",
+      "dimension": 11,
+      "label": "出生时预期寿命",
+      "unit": "岁",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "health",
+        "undp"
+      ],
+      "definition": "当期死亡率不变假设下出生人口预期寿命；非个人寿命预测。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 78.4,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 81.7,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 81.0,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 83.0,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 82.0,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 82.9,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 81.9,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 81.1,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 84.3,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 81.8,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 83.4,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 83.1,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 81.6,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 83.4,
+          "year": "2023",
+          "source": "health",
+          "reference": "Table 1.2 · life expectancy",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "healthy_life",
+      "dimension": 11,
+      "label": "健康预期寿命",
+      "unit": "岁",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "who"
+      ],
+      "definition": "按健康损失调整的预期寿命；不同于总寿命。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "diabetes",
+      "dimension": 11,
+      "label": "成人糖尿病患病率",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "health"
+      ],
+      "definition": "年龄标准化成人糖尿病患病率。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 12.5,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 6.8,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 8.8,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 8.1,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 9.0,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 7.8,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 6.4,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 6.6,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 4.3,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 2.3,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 5.1,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 5.6,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 7.4,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 5.9,
+          "year": "2022",
+          "source": "health",
+          "reference": "Table 1.2 · chronic disease morbidity",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "fitness",
+      "dimension": 11,
+      "label": "健身与运动设施可达性",
+      "unit": "分钟",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "固定住宅步行到经济型健身房、体育场馆的时间。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "healthy_food",
+      "dimension": 11,
+      "label": "健康食品可负担性",
+      "unit": "%收入",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "标准健康膳食成本占税后收入比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "homicide",
+      "dimension": 12,
+      "label": "故意杀人率",
+      "unit": "每10万人/年",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "unodc",
+        "wdi"
+      ],
+      "definition": "统一定义的故意杀人受害者人数除以人口。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "theft",
+      "dimension": 12,
+      "label": "财产犯罪受害率",
+      "unit": "%",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "调查期间遭盗窃等财产犯罪的居民比例；报案率不可直接混比。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "road_death",
+      "dimension": 12,
+      "label": "道路交通死亡率",
+      "unit": "每10万人/年",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "wdi",
+        "who"
+      ],
+      "definition": "交通事故死亡人数除以人口。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "night_safety",
+      "dimension": 12,
+      "label": "夜间独行安全感",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "自报夜间独行感到安全的居民比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "hate",
+      "dimension": 12,
+      "label": "仇恨犯罪与骚扰经历",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "well",
+        "unodc"
+      ],
+      "definition": "优先使用同口径受害调查；行政报案受定义影响。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "language",
+      "dimension": 13,
+      "label": "仅中英文生活及就业可行性",
+      "unit": "制度/样本",
+      "direction": "context",
+      "scope": "代表城市",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "对目标岗位、医疗、行政服务分别测试中英文可用性。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "support",
+      "dimension": 13,
+      "label": "缺乏社会支持比例",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "遇困难时无亲友可求助的调查对象比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "loneliness",
+      "dimension": 13,
+      "label": "孤独感比例",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "固定调查量表及阈值下报告孤独的人口比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "migrant_gap",
+      "dimension": 13,
+      "label": "移民就业差距",
+      "unit": "百分点",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "ilo",
+        "well"
+      ],
+      "definition": "本地出生者与外出生者就业率差距，需匹配年龄等口径。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "belonging",
+      "dimension": 13,
+      "label": "社会归属与融入",
+      "unit": "调查",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "归属感、交友难度、歧视经历分别调查。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "privacy",
+      "dimension": 14,
+      "label": "隐私及个人数据保护",
+      "unit": "制度",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "wjp",
+        "wgi"
+      ],
+      "definition": "权利、例外及救济机制，需当地法规；指数仅辅助。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "rights",
+      "dimension": 14,
+      "label": "基本权利保障",
+      "unit": "指数",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "wjp"
+      ],
+      "definition": "WJP基本权利分项，不是全部个人自由的代理。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "single",
+      "dimension": 14,
+      "label": "单身生活社会压力",
+      "unit": "调查",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "对不婚不育、独居的压力进行同口径调查。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "housing_choice",
+      "dimension": 14,
+      "label": "租房而非购房的自主性",
+      "unit": "制度/调查",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "house"
+      ],
+      "definition": "长期租住、家庭资格与退休后住房可行性。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "personal_choice",
+      "dimension": 14,
+      "label": "生活方式选择自由",
+      "unit": "调查",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "well",
+        "wjp"
+      ],
+      "definition": "个人生活选择、社会规范及压力，需用户偏好与调查结合。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "leisure",
+      "dimension": 15,
+      "label": "可自由支配时间",
+      "unit": "小时/日",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "扣除有偿工作、无偿工作及必要生活后的时间；定义需统一。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "culture",
+      "dimension": 15,
+      "label": "文化娱乐设施可达性",
+      "unit": "分钟",
+      "direction": "low",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "图书馆、影院、博物馆等固定设施到达时间。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "travel",
+      "dimension": 15,
+      "label": "国际旅行便利性",
+      "unit": "费用/时间",
+      "direction": "context",
+      "scope": "代表城市",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "固定目的地航线、费用与本人证件签证条件。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "hobby",
+      "dimension": 15,
+      "label": "兴趣社群与活动",
+      "unit": "个/月",
+      "direction": "high",
+      "scope": "代表城市",
+      "sources": [
+        "well"
+      ],
+      "definition": "用户感兴趣的同类活动数量；需本地采样。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "life_satisfaction",
+      "dimension": 15,
+      "label": "生活满意度",
+      "unit": "0–10分",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "well"
+      ],
+      "definition": "一致调查量表的总体生活满意度，不等于个人匹配度。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "pension_net",
+      "dimension": 16,
+      "label": "平均工资男性净养老金替代率",
+      "unit": "%",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "pension"
+      ],
+      "definition": "完整职业生涯、100%平均工资男性，强制制度模型；不代表移民实领。",
+      "observations": {
+        "CHN": {
+          "value": 103.6,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 51.3,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 45.1,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 54.2,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 53.0,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 43.8,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 33.7,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 96.0,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 53.3,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 47.5,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 77.1,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 66.3,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 54.9,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 65.7,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 87.7,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male, 1× average earnings",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "pension_age",
+      "dimension": 16,
+      "label": "模型正常退休年龄（男性）",
+      "unit": "岁",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "pension"
+      ],
+      "definition": "模型中新进入劳动力市场者的正常退休年龄，不等于当前退休年龄。",
+      "observations": {
+        "CHN": {
+          "value": 63,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": {
+          "value": 67,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "CAN": {
+          "value": 65,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "GBR": {
+          "value": 68,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "AUS": {
+          "value": 67,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "NZL": {
+          "value": 65,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "IRL": {
+          "value": 66,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "NLD": {
+          "value": 70,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "DEU": {
+          "value": 67,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "CHE": {
+          "value": 65,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "DNK": {
+          "value": 74,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "SWE": {
+          "value": 70,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "NOR": {
+          "value": 67,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "FIN": {
+          "value": 68,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        },
+        "LUX": {
+          "value": 62,
+          "year": "2024制度模型",
+          "source": "pension",
+          "reference": "Table 4.4 · male pension age",
+          "status": "verified",
+          "note": ""
+        }
+      }
+    },
+    {
+      "id": "unemployment_benefit",
+      "dimension": 16,
+      "label": "失业给付水平及期限",
+      "unit": "%/月",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "ilo"
+      ],
+      "definition": "满足缴费资格后的替代率、持续时间、条件分别记录。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "oldage_poverty",
+      "dimension": 16,
+      "label": "老年相对贫困率",
+      "unit": "%",
+      "direction": "low",
+      "scope": "全国/地区",
+      "sources": [
+        "well",
+        "pension"
+      ],
+      "definition": "按同一相对贫困阈值计算老年人口比例。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "longterm_care",
+      "dimension": 16,
+      "label": "长期护理保障",
+      "unit": "制度/费用",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "health"
+      ],
+      "definition": "失能等级、居家/机构照护费用与资格；需当地制度。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "family_support",
+      "dimension": 16,
+      "label": "家庭支持与公共教育",
+      "unit": "制度/费用",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "well",
+        "undp"
+      ],
+      "definition": "育儿、教育、父母照护分项；按家庭情景记录。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "rule_of_law",
+      "dimension": 17,
+      "label": "法治指数",
+      "unit": "0–1分",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "wjp"
+      ],
+      "definition": "WJP综合法治评分；不代表未来政治稳定。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "governance",
+      "dimension": 17,
+      "label": "政府效能与政治稳定",
+      "unit": "指数",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "wgi"
+      ],
+      "definition": "分别记录WGI政府效能与政治稳定，不做简单相加。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "debt",
+      "dimension": 17,
+      "label": "政府债务/GDP",
+      "unit": "%",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "公共债务与GDP之比，需对齐一般政府口径。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "ageing",
+      "dimension": 17,
+      "label": "65岁以上人口占比",
+      "unit": "%",
+      "direction": "context",
+      "scope": "全国/地区",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "老年人口占总人口比例，不能单独推断财政可持续性。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "growth",
+      "dimension": 17,
+      "label": "实际人均GDP增长",
+      "unit": "%/年",
+      "direction": "high",
+      "scope": "全国/地区",
+      "sources": [
+        "wdi"
+      ],
+      "definition": "扣除通胀的人均GDP年增长；未来预测与历史分开。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    },
+    {
+      "id": "residency",
+      "dimension": 17,
+      "label": "长期身份路径可规划性",
+      "unit": "制度",
+      "direction": "context",
+      "scope": "个人情景",
+      "sources": [
+        "wgi"
+      ],
+      "definition": "另查移民主管机关；V1.5细化签证、资格及规则生效日。",
+      "observations": {
+        "CHN": null,
+        "HKG": null,
+        "TWN": null,
+        "SGP": null,
+        "MYS": null,
+        "USA": null,
+        "CAN": null,
+        "GBR": null,
+        "AUS": null,
+        "NZL": null,
+        "IRL": null,
+        "NLD": null,
+        "DEU": null,
+        "CHE": null,
+        "DNK": null,
+        "SWE": null,
+        "NOR": null,
+        "FIN": null,
+        "LUX": null
+      }
+    }
+  ]
+}
