@@ -32,7 +32,7 @@ class RefreshTests(unittest.TestCase):
 
     def test_paging(self):
         def getter(url):
-            return [{"pages": 2}, [row("AUS", 2024, 3) if "page=1" in url else row("NZL", 2025, 4)]]
+            return [{"pages": 2}, [row("AUS", 2024, 3) if r.urllib.parse.parse_qs(r.urllib.parse.urlparse(url).query)["page"] == ["1"] else row("NZL", 2025, 4)]]
         self.assertEqual(len(r.collect(self.series, 2026, getter)), 2)
 
     def test_downgrade(self):
