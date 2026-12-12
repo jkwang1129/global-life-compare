@@ -1,4 +1,4 @@
-# Global Life Compare · V1.5.0
+# Global Life Compare · V1.6.0
 
 面向长期工作、定居和退休的19地、63城交互式比较工具。纯静态 HTML/CSS/JavaScript，无后端、无 API Key、无第三方运行时依赖。
 
@@ -7,6 +7,15 @@
 - 本地：双击 `index.html` 即可使用（原始数据和脚本已内嵌；外部来源链接需要联网）。
 - GitHub Pages：把本项目的文件和目录放入原仓库根目录，提交至 `main`，保持 Settings → Pages → Deploy from a branch → `main` / `(root)`。已有 Pages 配置无需重新设置。
 - V1.0 文件无需保留在部署根目录，但建议在 Git 中保存上一版本的 commit/tag，便于回退。
+
+## V1.6 新功能
+
+- 复用 V1.4 双城生命周期基线，支持63城已具备有效输入的任意两套方案；重新导入快照，不覆盖旧版参数。
+- 六种独立冲击：裁员与失业、疾病及收入中断、被迫提前退休、投资市场暴跌、高龄长期护理、身份中断与搬迁。八种预设含无冲击与组合冲击；两侧独立编辑，可叠加。
+- 计算逐年名义现金流、实际净资产、相对基线损失、赤字年数、负资产年数、首次负资产年龄、最低净资产、峰谷回撤、累计额外费用及收入损失。
+- 三种交互式曲线、年龄滑块、逐年事件说明、跨方案差值、JSON及CSV；无汇率不比较跨币种金额。
+- 引用 V1.1 已有的7类社会保障证据（缺失项保留），不把宏观覆盖率、养老金模型或来源链接当作个人福利。
+- 所有冲击为确定性假设；没有城市风险概率、真实失业给付/护理费用或签证资格自动推断。
 
 ## V1.5 新功能
 
@@ -72,6 +81,9 @@ src/cities.js             # 城市筛选、评分、对比、证据及导出
 src/finance.js            # V1.3 现金流计算及双城交互
 src/lifetime.js           # V1.4 逐年模拟核心及交互
 src/migration.js          # V1.5 身份路径交互及时间线
+src/stress.js             # V1.6 多事件压力测试
+tests/stress_test.cjs     # 核心计算与回归断言
+tests/stress_browser.py   # UI回归脚本
 data/migration.json      # 19地路线及官方来源
 tests/migration_test.cjs # 数据及时间线断言
 tests/migration_browser.py # UI回归脚本
@@ -95,7 +107,7 @@ scripts/build.py          # 标准库构建及基础数据校验
 | V1.3 | SWE薪资、税后收入与生活成本计算器 | 基础版完成；薪资及税务覆盖待扩充 |
 | V1.4 | 终身工作时间、自由时间及财富模拟 | 基础版完成；确定性情景模型 |
 | V1.5 | 技术移民及永久居留路径 | 基础版完成；代表路径及情景规划 |
-| V1.6 | 失业、疾病及退休压力测试 | 待开发 |
+| V1.6 | 失业、疾病及退休压力测试 | 基础版完成；确定性多事件情景 |
 | V2.0 | 官方数据更新、历史趋势、个人档案 | 待开发 |
 
 ## 验证
@@ -134,4 +146,13 @@ python tests/lifetime_browser.py
 python scripts/build.py
 node tests/migration_test.cjs
 python tests/migration_browser.py
+```
+
+### V1.6 验证
+已执行核心断言、内嵌JSON与JavaScript语法检查、旧版脚本与数据保持检查；实际Python构建、Chromium及线上Pages仍待验收。复现：
+
+```bash
+python scripts/build.py
+node tests/stress_test.cjs
+python tests/stress_browser.py
 ```

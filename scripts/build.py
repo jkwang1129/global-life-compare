@@ -61,5 +61,7 @@ for route in migration['routes']:
 assert html.count('__MIGRATION_DATA__')==html.count('__MIGRATION_JS__')==1
 migration_payload=json.dumps(migration,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 html=html.replace('__MIGRATION_DATA__',migration_payload).replace('__MIGRATION_JS__',(ROOT/'src/migration.js').read_text(encoding='utf-8'))
+assert html.count('__STRESS_JS__')==1
+html=html.replace('__STRESS_JS__',(ROOT/'src/stress.js').read_text(encoding='utf-8'))
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 print('Built index.html')

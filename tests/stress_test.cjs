@@ -1,0 +1,27 @@
+const assert=require('node:assert/strict');
+const {run,validate,kinds}=require('../src/stress.js');
+const {simulate}=require('../src/lifetime.js');
+const p={start:25,end:85,retire:65,switchAge:40,net:79520,cost:29400,pension:0,assets:0,growthEarly:3,growthLate:1,costGrowth:0,inflation:2.5,returnRate:5,debtRate:5,retireCost:100,hours:38,weeks:46,days:5,commute:1.5,sleep:8,necessary:3,retireNecessary:3};
+const near=(a,b)=>assert.ok(Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b)),a+' != '+b);
+const r=(p,e)=>run(p,e,simulate);
+const flat={...p,start:30,end:35,retire:34,switchAge:40,net:100,cost:40,assets:100,pension:20,growthEarly:0,growthLate:0,costGrowth:0,inflation:0,returnRate:0,debtRate:10,retireCost:100};
+const ev=(kind,age,months=12,loss=100,replacement=0,extra=0)=>({kind,age,months,loss,replacement,extra});
+assert.equal(kinds.length,6);
+let base=r(p,[]);assert.equal(base.rows.length,61);for(const [i,x] of base.rows.entries()){near(x.realBalance,base.base.rows[i].realBalance);near(x.shortfall,0);near(x.saving,base.base.rows[i].saving);}
+assert.equal(base.firstShock,null);assert.equal(base.firstNegative,null);
+let x=r(flat,[ev('unemployment',30,6,100,30,12)]);near(x.rows[1].income,65);near(x.rows[1].cost,46);near(x.rows[1].saving,19);near(x.rows[1].work,flat.hours*flat.weeks*.5);near(x.totalIncomeLoss,35);near(x.totalExtra,6);
+x=r(flat,[ev('unemployment',30,18,100,0)]);near(x.rows[1].income,0);near(x.rows[2].income,50);near(x.rows[3].income,100);near(x.firstShock.bufferMonths,30);
+x=r(flat,[ev('unemployment',30,12,50,0,10),ev('illness',30,12,50,0,20)]);near(x.rows[1].income,25);near(x.rows[1].cost,70);near(x.rows[1].saving,-45);near(x.totalExtra,30);near(x.rows[1].work,flat.hours*flat.weeks*.25);
+x=r(flat,[{kind:'earlyRetire',age:32,pensionPct:50}]);assert.equal(x.retire,32);near(x.rows[3].income,10);near(x.rows[4].income,10);near(x.rows[5].income,20);near(x.rows[3].work,0);assert.equal(x.retirement.age,32);
+x=r(flat,[{kind:'market',age:30,marketReturn:-50}]);near(x.rows[1].balance,110);near(x.rows[2].balance,170);near(x.end.shortfall,50);
+x=r(flat,[{kind:'market',age:30,marketReturn:-100}]);near(x.rows[1].balance,60);
+x=r(flat,[ev('care',33,24,100,0,25)]);near(x.rows[4].income,100);near(x.rows[5].income,20);near(x.rows[4].cost,65);near(x.rows[5].cost,65);near(x.totalExtra,50);
+x=r(flat,[ev('relocation',30,6,100,0,100)]);near(x.rows[1].income,50);near(x.rows[1].cost,90);
+x=r({...flat,assets:0,net:0},[{kind:'market',age:31,marketReturn:-50}]);near(x.rows[1].balance,-40);near(x.rows[2].balance,-84);assert.equal(x.firstNegative,31);assert.equal(x.negativeYears,5);
+x=r(flat,[ev('illness',34,12,100,0,10)]);near(x.rows[5].income,20);near(x.rows[5].cost,50);
+x=r({...flat,inflation:10},[ev('care',31,6,0,0,20)]);near(x.rows[2].cost,55);near(x.totalExtra,10);
+const u=ev('unemployment',35,12,100,30);
+x=r(p,[u]);near(x.end.realBalance,8214581.421322123);near(x.end.shortfall,237699.9242313439);
+x=r(p,[u,ev('illness',40,24,50,0,8820),{kind:'market',age:64,marketReturn:-35},ev('care',75,60,0,0,22050)]);near(x.end.realBalance,4514799.318916135);near(x.totalExtra,127890);assert.equal(x.firstNegative,null);near(x.maxGap,51450);
+for(const bad of [null,[ev('other',30)],[ev('unemployment',29)],[ev('unemployment',35)],[ev('unemployment',34,13)],[ev('unemployment',30,0)],[ev('unemployment',30,1.5)],[ev('unemployment',30,1,101)],[ev('unemployment',30,1,50,-1)],[ev('care',30,1,0,0,-1)],[{kind:'market',age:30,marketReturn:-101}],[{kind:'market',age:30,marketReturn:NaN}],[{kind:'earlyRetire',age:34,pensionPct:0}],[{kind:'earlyRetire',age:30,pensionPct:101}],[ev('unemployment',30),ev('unemployment',31)]])assert.throws(()=>r(flat,bad));
+console.log('PASS: baseline parity, partial years, overlap, early retirement, market, debt, nursing, relocation, inflation and validation');
