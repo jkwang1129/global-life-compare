@@ -7,6 +7,7 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.set_content((ROOT/'index.html').read_text(encoding='utf-8'))
+    page.evaluate("GLCNavigate('all', false)")
     assert page.locator('#mgList button').count()==19
     page.locator('#mgType').select_option('direct')
     assert page.locator('#mgList button').count()==2

@@ -86,5 +86,8 @@ for token,obj in [('__HISTORY_DATA__',history),('__MARKET_DATA__',market)]:
     html=html.replace(token,json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
 assert html.count('__PLATFORM_JS__')==1
 html=html.replace('__PLATFORM_JS__',(ROOT/'src/platform.js').read_text(encoding='utf-8'))
+for token,path in [('__LAYOUT_SHELL__','src/layout-shell.html'),('__OVERVIEW__','src/overview.html'),('__LAYOUT_CSS__','src/layout.css'),('__NAVIGATION_JS__','src/navigation.js')]:
+    assert html.count(token)==1
+    html=html.replace(token,(ROOT/path).read_text(encoding='utf-8'))
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 print('Built index.html')

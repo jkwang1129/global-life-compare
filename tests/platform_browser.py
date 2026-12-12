@@ -7,7 +7,7 @@ with sync_playwright() as p:
     page=b.new_page(viewport={'width':1200,'height':900},accept_downloads=True)
     errs=[]
     page.on('pageerror',lambda x:errs.append(str(x)))
-    page.goto((root/'index.html').as_uri())
+    page.goto((root/'index.html').as_uri()+'#all')
     assert page.locator('#v2Stats .panel').count()==6
     assert '1805' in page.locator('#v2Stats').inner_text()
     assert page.locator('#v2Gaps .v2-row').count()==19

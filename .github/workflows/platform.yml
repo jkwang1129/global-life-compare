@@ -27,11 +27,8 @@ jobs:
         with:
           node-version: '22'
       - name: Refresh official annual series
-        if: github.ref == 'refs/heads/main'
-        run: |
-          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || python -c 'import json,sys; sys.exit(0 if json.load(open("data/history.json"))["lastRefresh"] is None else 1)'; then
-            python scripts/refresh_data.py
-          fi
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: python scripts/refresh_data.py
       - name: Build and validate
         run: |
           python scripts/build.py
@@ -46,7 +43,7 @@ jobs:
           python tests/browser_smoke.py
           for f in tests/*_browser.py; do python "$f" || exit 1; done
       - name: Commit validated data updates
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

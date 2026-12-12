@@ -7,6 +7,7 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda error:errors.append(str(error)))
     page.set_content((ROOT/'index.html').read_text(encoding='utf-8'))
+    page.evaluate("GLCNavigate('all', false)")
     cards=page.locator('#lfForms .lf-card')
     assert cards.count()==2
     a,b=cards.nth(0),cards.nth(1)
