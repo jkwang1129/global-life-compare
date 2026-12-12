@@ -32,5 +32,21 @@ for m in cities['metrics']:
 assert html.count('__CITY_DATA__')==html.count('__CITY_JS__')==1
 city_payload=json.dumps(cities,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 html=html.replace('__CITY_DATA__',city_payload).replace('__CITY_JS__',(ROOT/'src/cities.js').read_text(encoding='utf-8'))
+finance=json.loads((ROOT/'data/finance.json').read_text(encoding='utf-8'))
+assert finance['version']=='1.3.0'
+assert set(finance['currency'])==set(data['countryCodes'])
+assert set(finance['salary']) <= ids and set(finance['examples']) <= ids
+assert set(finance['rentIds']) <= {m['id'] for m in cities['metrics']}
+assert set(finance['tax']) <= set(data['countryCodes'])
+for b in finance['salary'].values():
+    assert b['year'] and b['source'].startswith('https://') and len(b['roles'])==3
+    assert len(b['values'])==3 and all(len(row)==3 and row==sorted(row) and all(x>0 for x in row) for row in b['values'])
+for t in finance['tax'].values():
+    assert t['brackets'][-1][0] is None and all(0<=rate<=1 for _,rate in t['brackets'])
+    caps=[cap for cap,_ in t['brackets'][:-1]]
+    assert caps==sorted(set(caps)) and 0<=t['levyRate']<=1
+assert html.count('__FINANCE_DATA__')==html.count('__FINANCE_JS__')==1
+finance_payload=json.dumps(finance,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+html=html.replace('__FINANCE_DATA__',finance_payload).replace('__FINANCE_JS__',(ROOT/'src/finance.js').read_text(encoding='utf-8'))
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 print('Built index.html')

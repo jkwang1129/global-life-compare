@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {calc,progressive}=require('../src/finance.js');
+const db=require('../data/finance.json');
+const p={salary:103000,bonus:0,extra:0,rent:300,period:'week',food:450,utilities:100,transport:150,health:100,leisure:200,other:150,hours:38,weeks:46,days:5,commute:1.5,mode:'auto'};
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6, a+' != '+b);
+let a=calc(p,db.tax.AUS),n=calc({...p,salary:110000},db.tax.NZL);
+near(a.tax,21420);near(a.levy,2060);near(a.net,79520);near(a.expenses,29400);near(a.savings,50120);near(a.committed,2093);
+near(n.tax,26177.5);near(n.net,81897.5);near(calc({...p,salary:200000},db.tax.NZL).levy,2741.2175);
+near(progressive(45000,db.tax.AUS.brackets),4020);near(progressive(135000,db.tax.AUS.brackets),31020);
+let m=calc({...p,mode:'manual',rate:20,rent:1000,period:'month',extra:1000},null);
+near(m.net,81400);near(m.rent,12000);near(m.savings,55600);
+assert.ok(calc({...p,mode:'manual',rate:20,rent:100000},null).savings<0);
+for(const invalid of [{...p,rent:null},{...p,salary:0},{...p,salary:60000},{...p,mode:'manual',rate:101},{...p,weeks:0},{...p,period:'invalid'},{...p,extra:1e9}])assert.throws(()=>calc(invalid,db.tax.AUS));
+console.log('PASS: 22 financial formula, bracket, levy cap, deficit and validation assertions');
