@@ -1,4 +1,4 @@
-# Global Life Compare · V1.4.0
+# Global Life Compare · V1.5.0
 
 面向长期工作、定居和退休的19地、63城交互式比较工具。纯静态 HTML/CSS/JavaScript，无后端、无 API Key、无第三方运行时依赖。
 
@@ -7,6 +7,14 @@
 - 本地：双击 `index.html` 即可使用（原始数据和脚本已内嵌；外部来源链接需要联网）。
 - GitHub Pages：把本项目的文件和目录放入原仓库根目录，提交至 `main`，保持 Settings → Pages → Deploy from a branch → `main` / `(root)`。已有 Pages 配置无需重新设置。
 - V1.0 文件无需保留在部署根目录，但建议在 Git 中保存上一版本的 commit/tag，便于回退。
+
+## V1.5 新功能
+
+- 19地代表性技术就业与长期居留路线，适用对象为通常持中国护照的大陆居民；49个官方来源条目（路线45个、NZ→AU附加4个），检索日2026-12-12。
+- 六类路径筛选、搜索、双地对比、按地区保存当前页面内的个人自查记录及JSON导出。
+- 新西兰本地硕士→PSWV→SMC RV→PRV／入籍→澳洲SCV 444情景时间线，等待时间可编辑，提示工签期限缺口；PRV与入籍时钟分别自符合条件的RV身份起算。
+- 法定合格期与实际等待时间分开，不对不同身份作速度排名，不给移民成功率。入籍需考虑中国国籍法；澳洲SCV不是普通PR。
+- 仅覆盖代表性路线，动态薪资、邀请名额、职业清单、费用、审理时间及个人资格须在申请时重新核查。旧版评分及数据不变。
 
 ## V1.4 新功能
 
@@ -63,6 +71,10 @@ src/evidence.js           # 指标检索、排序、对比、导出
 src/cities.js             # 城市筛选、评分、对比、证据及导出
 src/finance.js            # V1.3 现金流计算及双城交互
 src/lifetime.js           # V1.4 逐年模拟核心及交互
+src/migration.js          # V1.5 身份路径交互及时间线
+data/migration.json      # 19地路线及官方来源
+tests/migration_test.cjs # 数据及时间线断言
+tests/migration_browser.py # UI回归脚本
 tests/lifetime_test.cjs   # V1.4 核心计算断言
 tests/lifetime_browser.py # V1.4 UI 回归脚本
 data/finance.json         # 薪资参考、税率、示例与货币映射
@@ -82,7 +94,7 @@ scripts/build.py          # 标准库构建及基础数据校验
 | V1.2 | 各国主要城市对比 | 已完成基础版；城市数据待补齐 |
 | V1.3 | SWE薪资、税后收入与生活成本计算器 | 基础版完成；薪资及税务覆盖待扩充 |
 | V1.4 | 终身工作时间、自由时间及财富模拟 | 基础版完成；确定性情景模型 |
-| V1.5 | 技术移民及永久居留路径 | 待开发 |
+| V1.5 | 技术移民及永久居留路径 | 基础版完成；代表路径及情景规划 |
 | V1.6 | 失业、疾病及退休压力测试 | 待开发 |
 | V2.0 | 官方数据更新、历史趋势、个人档案 | 待开发 |
 
@@ -114,3 +126,12 @@ node tests/lifetime_test.cjs
 python tests/lifetime_browser.py
 ```
 实际 Python 构建、Chromium 回归和线上 Pages 验收尚未执行；浏览器测试需要 Playwright 与 Chromium。
+
+### V1.5 验证
+核心数据覆盖、时间线及边界断言已执行，页面脚本语法、JSON、旧版内嵌脚本保留已检查。Python构建、实际Chromium回归及线上Pages仍待验收。复现：
+
+```bash
+python scripts/build.py
+node tests/migration_test.cjs
+python tests/migration_browser.py
+```

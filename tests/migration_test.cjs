@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+const {validate,plan}=require('../src/migration.js');
+const db=require('../data/migration.json');
+const codes=['CHN','HKG','TWN','SGP','MYS','USA','CAN','GBR','AUS','NZL','IRL','NLD','DEU','CHE','DNK','SWE','NOR','FIN','LUX'];
+assert.equal(validate(db,codes),true);
+assert.equal(db.routes.length,19);
+assert.equal(db.routes.reduce((n,r)=>n+r.links.length,0)+db.nzAu.sources.length,49);
+for(const r of db.routes){assert.ok(r.checks.length>0);assert.ok(r.links.every(s=>s.url.startsWith('https://')));assert.ok(r.months===null||r.months>0);}
+assert.equal(db.routes.find(r=>r.code==='AUS').months,null);
+assert.equal(db.routes.find(r=>r.code==='NZL').months,24);
+assert.equal(db.routes.find(r=>r.code==='TWN').type,'restricted');
+assert.throws(()=>validate({...db,routes:db.routes.slice(1)},codes));
+assert.throws(()=>validate({...db,routes:db.routes.map((r,i)=>i===0?{...r,months:0}:r)},codes));
+const p={study:18,permitWait:1,job:6,rvWait:6,prWait:1,citizenWait:6,moveWait:1};
+const a=plan(p);assert.equal(a.graduate,18);assert.equal(a.pswv,19);assert.equal(a.offer,25);assert.equal(a.rv,31);assert.equal(a.prApply,55);assert.equal(a.pr,56);assert.equal(a.citizenApply,91);assert.equal(a.citizen,97);assert.equal(a.move,98);assert.equal(a.pswvExpiry,55);assert.equal(a.gap,0);
+assert.equal(a.citizenApply-a.rv,60);assert.equal(a.prApply-a.rv,24);
+const b=plan({...p,job:36,rvWait:2});assert.equal(b.gap,2);assert.equal(b.rvAfterExpiry,true);assert.equal(b.offerAfterExpiry,false);
+const c=plan({...p,job:37,rvWait:0});assert.equal(c.gap,1);assert.equal(c.offerAfterExpiry,true);
+const d=plan({...p,job:30,rvWait:6});assert.equal(d.gap,0);assert.equal(d.rvAfterExpiry,false);
+assert.equal(plan({...p,prWait:30}).citizenApply,a.citizenApply);
+for(const bad of [{study:0},{study:121},{job:-1},{job:6.5},{rvWait:NaN},{permitWait:61},{prWait:61},{citizenWait:Infinity},{moveWait:null}])assert.throws(()=>plan({...p,...bad}));
+console.log('PASS: migration coverage, sources, parallel clocks, PSWV gaps and invalid inputs');

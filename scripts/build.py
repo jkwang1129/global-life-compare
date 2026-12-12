@@ -50,5 +50,16 @@ finance_payload=json.dumps(finance,ensure_ascii=False,separators=(',',':')).repl
 html=html.replace('__FINANCE_DATA__',finance_payload).replace('__FINANCE_JS__',(ROOT/'src/finance.js').read_text(encoding='utf-8'))
 assert html.count('__LIFETIME_JS__')==1
 html=html.replace('__LIFETIME_JS__',(ROOT/'src/lifetime.js').read_text(encoding='utf-8'))
+migration=json.loads((ROOT/'data/migration.json').read_text(encoding='utf-8'))
+assert migration['version']=='1.5.0'
+assert len(migration['routes'])==len(data['countryCodes'])
+assert {r['code'] for r in migration['routes']}==set(data['countryCodes'])
+for route in migration['routes']:
+    assert route['checks'] and route['links']
+    assert route['months'] is None or (isinstance(route['months'],int) and route['months']>0)
+    assert all(s['url'].startswith('https://') for s in route['links'])
+assert html.count('__MIGRATION_DATA__')==html.count('__MIGRATION_JS__')==1
+migration_payload=json.dumps(migration,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+html=html.replace('__MIGRATION_DATA__',migration_payload).replace('__MIGRATION_JS__',(ROOT/'src/migration.js').read_text(encoding='utf-8'))
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 print('Built index.html')

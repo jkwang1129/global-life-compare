@@ -1,0 +1,573 @@
+{
+  "version": "1.5.0",
+  "checked": "2026-12-12",
+  "scope": "中国大陆居民、通常持中国护照、软件工程/专业雇员；不预设已获海外身份。每地仅选一组代表路径，不覆盖全部项目。",
+  "routes": [
+    {
+      "code": "CHN",
+      "name": "中国大陆",
+      "type": "home",
+      "entry": "境内直接就业",
+      "target": "中国公民身份",
+      "duration": "无需技术移民",
+      "months": null,
+      "clock": "不适用",
+      "summary": "中国公民在大陆就业无需外国人工作许可。具体城市户籍及公共服务资格另查。",
+      "risk": "取得外国国籍可能影响中国国籍及回国身份。",
+      "checks": [
+        "确认保留中国国籍及有效身份证件",
+        "核查目标城市户籍及社保政策"
+      ],
+      "links": [
+        {
+          "title": "国家移民管理局：中国国籍法",
+          "url": "https://www.nia.gov.cn/n741440/n741547/c1013967/content.html"
+        }
+      ]
+    },
+    {
+      "code": "HKG",
+      "name": "中国香港",
+      "type": "residence",
+      "entry": "输入内地人才计划 ASMTP",
+      "target": "香港永久居民／居留权",
+      "duration": "7年通常居住",
+      "months": 84,
+      "clock": "通常居住期",
+      "summary": "取得匹配专业职位、雇主支持及入境许可；连续通常居住七年后可按资格申请核实永久居民身份。",
+      "risk": "续签、真实通常居住、离境记录；不是外国入籍。",
+      "checks": [
+        "专业学历或经验符合岗位",
+        "真实香港雇佣及雇主支持",
+        "获准入境及合法续签",
+        "满足连续通常居住条件"
+      ],
+      "links": [
+        {
+          "title": "入境处：ASMTP",
+          "url": "https://www.immd.gov.hk/eng/services/visas/ASMTP.html"
+        },
+        {
+          "title": "入境处：居留权资格",
+          "url": "https://www.immd.gov.hk/eng/services/roa/eligible.html"
+        }
+      ]
+    },
+    {
+      "code": "TWN",
+      "name": "中国台湾",
+      "type": "restricted",
+      "entry": "两岸专门许可制度",
+      "target": "长期居留／定居（特殊类别）",
+      "duration": "普通SWE就业路径未开放",
+      "months": null,
+      "clock": "不适用",
+      "summary": "大陆居民不能直接使用一般外国专业人才路径；特定商务、工作或其他专案类别另有规则。",
+      "risk": "普通大陆毕业生不可将一般外国人就业金卡视为可用路线。",
+      "checks": [
+        "核查是否属于两岸专门许可类别",
+        "向主管部门确认工作及居留资格"
+      ],
+      "links": [
+        {
+          "title": "陆委会：陆生与来台工作",
+          "url": "https://www.mac.gov.tw/News_Content.aspx?n=F9057F9640B28033&s=AC317A803EE4C30F&sms=7C8440BC86E48FD9"
+        },
+        {
+          "title": "两岸人民关系条例",
+          "url": "https://www.mac.gov.tw/cp.aspx?n=AA7F5E39A6D3B893"
+        }
+      ]
+    },
+    {
+      "code": "SGP",
+      "name": "新加坡",
+      "type": "discretion",
+      "entry": "Employment Pass → PR申请",
+      "target": "永久居民",
+      "duration": "没有保证获批的固定年限",
+      "months": null,
+      "clock": "不适用",
+      "summary": "先满足EP薪资及适用的COMPASS条件；EP或S Pass持有人可申请PR。",
+      "risk": "雇主、薪资、综合审批；申请资格不等于批准。",
+      "checks": [
+        "雇主愿意申请工作准证",
+        "核查EP薪资及COMPASS",
+        "准备PR就业及居住证明"
+      ],
+      "links": [
+        {
+          "title": "MOM：EP资格",
+          "url": "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility"
+        },
+        {
+          "title": "ICA：PR申请",
+          "url": "https://www.ica.gov.sg/information-and-e-services/citizenship-and-permanent-residence/permanent-residence/permanent-residence-application/re-entry-permit"
+        }
+      ]
+    },
+    {
+      "code": "MYS",
+      "name": "马来西亚",
+      "type": "discretion",
+      "entry": "Employment Pass → Entry Permit（另行申请）",
+      "target": "Entry Permit（无限期居留）",
+      "duration": "无固定自动转永居年限",
+      "months": null,
+      "clock": "不适用",
+      "summary": "雇主申请EP；永久居留须按Entry Permit独立类别获批。",
+      "risk": "2026年6月起EP薪资政策调整；长期工作准证不等于永久居留。",
+      "checks": [
+        "确认雇主及EP类别",
+        "核查适用薪资门槛",
+        "确认Entry Permit类别及资格"
+      ],
+      "links": [
+        {
+          "title": "移民局：Employment Pass",
+          "url": "https://esd.imi.gov.my/portal/expatriates/myxpats/key-services/employment-pass/"
+        },
+        {
+          "title": "移民局：Entry Permit",
+          "url": "https://www.imi.gov.my/index.php/en/main-services/permit/"
+        },
+        {
+          "title": "EP薪资政策更新",
+          "url": "https://esd.imi.gov.my/portal/latest-news/announcement/announcement-266-ep-salary-policy-2026/"
+        }
+      ]
+    },
+    {
+      "code": "USA",
+      "name": "美国",
+      "type": "queue",
+      "entry": "H-1B（或其他合法工作身份）→ EB-2/EB-3",
+      "target": "就业类绿卡",
+      "duration": "签证名额与优先日排期",
+      "months": null,
+      "clock": "不适用",
+      "summary": "工作身份和就业移民为独立过程；核查职业、学历、雇主移民支持、适用劳工认证及签证名额。",
+      "risk": "H-1B名额选择、雇主及中国大陆出生地排期；不保证转绿卡。",
+      "checks": [
+        "确认合法工作身份或候选雇主",
+        "核查适用EB类别及劳工认证",
+        "核查当月签证排期及优先日"
+      ],
+      "links": [
+        {
+          "title": "USCIS：H-1B",
+          "url": "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations"
+        },
+        {
+          "title": "USCIS：就业绿卡",
+          "url": "https://www.uscis.gov/green-card/green-card-eligibility/green-card-employment-based-immigrants"
+        }
+      ]
+    },
+    {
+      "code": "CAN",
+      "name": "加拿大",
+      "type": "direct",
+      "entry": "Express Entry（FSW 等）",
+      "target": "永久居民",
+      "duration": "直接PR；需邀请",
+      "months": null,
+      "clock": "不适用",
+      "summary": "先符合适用项目条件，再进入候选池；按适用排名或邀请类别获邀后申请PR。",
+      "risk": "语言考试、学历评估、合格经验、邀请竞争及2026规则变化。",
+      "checks": [
+        "核查具体项目的学历及工作经验",
+        "取得认可语言成绩及适用ECA",
+        "核查当期排名及邀请类别",
+        "获邀后提交完整申请"
+      ],
+      "links": [
+        {
+          "title": "IRCC：Express Entry",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html"
+        },
+        {
+          "title": "IRCC：FSW",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-workers.html"
+        },
+        {
+          "title": "2026变化",
+          "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/changes.html"
+        }
+      ]
+    },
+    {
+      "code": "GBR",
+      "name": "英国",
+      "type": "residence",
+      "entry": "Skilled Worker → ILR",
+      "target": "Indefinite Leave to Remain",
+      "duration": "5年（所选现行路线）",
+      "months": 60,
+      "clock": "合格居住期",
+      "summary": "获认可担保雇主的合格职位并满足薪资等要求；符合连续居住、英语及定居条件后申请ILR。",
+      "risk": "工签担保、薪资及定居改革风险；未来规则需重查。",
+      "checks": [
+        "确认担保雇主及职业代码",
+        "核查薪资及英语要求",
+        "满足适用连续居住及定居条件"
+      ],
+      "links": [
+        {
+          "title": "GOV.UK：Skilled Worker",
+          "url": "https://www.gov.uk/skilled-worker-visa"
+        },
+        {
+          "title": "GOV.UK：ILR",
+          "url": "https://www.gov.uk/indefinite-leave-to-remain-tier-2-t2-skilled-worker-visa"
+        }
+      ]
+    },
+    {
+      "code": "AUS",
+      "name": "澳大利亚",
+      "type": "direct",
+      "entry": "189 Skilled Independent / 190 Skilled Nominated",
+      "target": "永久签证",
+      "duration": "直接PR；需邀请",
+      "months": null,
+      "clock": "不适用",
+      "summary": "189/190为计分邀请路线：受邀时未满45岁、最低65分、适用职业清单与技能评估；190另有州提名。",
+      "risk": "65分只为最低条件，不代表获邀；职业评估、邀请及州政策变化。",
+      "checks": [
+        "核查受邀年龄及职业清单",
+        "完成适用技能评估及英语",
+        "计算分数并核查邀请竞争",
+        "190另核查州提名"
+      ],
+      "links": [
+        {
+          "title": "Home Affairs：189",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-tested"
+        },
+        {
+          "title": "Home Affairs：EOI",
+          "url": "https://immi.homeaffairs.gov.au/visas/working-in-australia/skillselect/expression-of-interest"
+        },
+        {
+          "title": "189计分表",
+          "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skilled-independent-189/points-table"
+        }
+      ]
+    },
+    {
+      "code": "NZL",
+      "name": "新西兰",
+      "type": "residence",
+      "entry": "本地硕士 → PSWV → SMC RV → PRV",
+      "target": "Permanent Resident Visa",
+      "duration": "RV获批后至少2年",
+      "months": 24,
+      "clock": "从RV起算",
+      "summary": "2026-08-24后所选六分路线：符合条件的新西兰硕士（本地全日制至少30周且已有学士）可获6分；仍需合格技术工作或offer及适用薪资等条件。合格硕士PSWV最长3年；RV后满足条件可申请PRV。",
+      "risk": "第一份合格工作、工资门槛、申请等待及签证连续性；PRV不是首次居留许可。",
+      "checks": [
+        "确认硕士及既有学士满足六分资格",
+        "核查PSWV及合法工作期限",
+        "取得符合SMC的技术工作或offer",
+        "使用官方工具核对当期薪资门槛",
+        "满足SMC其他资格及RV审批",
+        "RV后满足PRV条件"
+      ],
+      "links": [
+        {
+          "title": "INZ：SMC Resident Visa",
+          "url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+        },
+        {
+          "title": "INZ：2026-08-24改革",
+          "url": "https://www.immigration.govt.nz/about-us/news-centre/final-details-about-changes-to-the-skilled-migrant-category-resident-visa-and-work-to-residence-visa/"
+        },
+        {
+          "title": "INZ：PSWV",
+          "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/"
+        },
+        {
+          "title": "INZ：PRV",
+          "url": "https://www.immigration.govt.nz/visas/permanent-resident-visa/"
+        },
+        {
+          "title": "INZ：SMC工资工具",
+          "url": "https://www.immigration.govt.nz/live/resident-visas-to-live-in-new-zealand/skilled-residence-pathways-in-new-zealand/skilled-migrant-category-pathway-to-residence/smc-wage-threshold-tool/"
+        },
+        {
+          "title": "INZ：2026-11-26审理优先级变化",
+          "url": "https://www.immigration.govt.nz/about-us/news-centre/changes-to-prioritisation-for-skilled-migrant-category-resident-visa-applications/"
+        }
+      ]
+    },
+    {
+      "code": "IRL",
+      "name": "爱尔兰",
+      "type": "residence",
+      "entry": "Critical Skills Employment Permit → Stamp 4 → Long Term Residency",
+      "target": "长期居留许可（非无限期PR）",
+      "duration": "60个月合格就业居留",
+      "months": 60,
+      "clock": "合格就业居住期",
+      "summary": "合格雇主、职位及薪资取得CSEP；按规则转Stamp 4；达到60个月合格就业居留后可申请长期居留许可。",
+      "risk": "Stamp 4与长期居留许可不同，后者不等同于无期限永居。",
+      "checks": [
+        "确认职位及工资符合CSEP",
+        "获得合格雇佣及许可",
+        "核查Stamp 4转签条件",
+        "核查60个月合格许可记录"
+      ],
+      "links": [
+        {
+          "title": "DETE：CSEP",
+          "url": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/"
+        },
+        {
+          "title": "ISD：Long Term Residency",
+          "url": "https://www.irishimmigration.ie/my-situation-has-changed-since-i-arrived-in-ireland/long-term-residency/"
+        }
+      ]
+    },
+    {
+      "code": "NLD",
+      "name": "荷兰",
+      "type": "residence",
+      "entry": "Highly Skilled Migrant → Permanent residence",
+      "target": "永久居留许可",
+      "duration": "通常5年",
+      "months": 60,
+      "clock": "合格居住期",
+      "summary": "由认可担保雇主申请高技术移民许可；满足薪资、连续合法居留、收入及适用融入条件后申请永久居留。",
+      "risk": "认可担保雇主、不同年龄薪资门槛、失业及融入要求。",
+      "checks": [
+        "确认IND认可雇主",
+        "符合适用薪资要求",
+        "满足合格连续居住及融入条件"
+      ],
+      "links": [
+        {
+          "title": "IND：Highly skilled migrant",
+          "url": "https://ind.nl/en/residence-permits/work/highly-skilled-migrant"
+        },
+        {
+          "title": "IND：Permanent residence",
+          "url": "https://ind.nl/en/replace-extend-renew-and-change/permanent-residency/permanent-residence-permit"
+        }
+      ]
+    },
+    {
+      "code": "DEU",
+      "name": "德国",
+      "type": "residence",
+      "entry": "EU Blue Card → Settlement permit",
+      "target": "永久定居许可",
+      "duration": "27个月（A1）或21个月（B1）",
+      "months": 27,
+      "clock": "蓝卡合格就业期",
+      "summary": "获得符合学历/职业条件与薪资要求的蓝卡工作；满足缴费等条件，A1德语路径27个月，B1可缩短至21个月。",
+      "risk": "蓝卡资格、专业匹配、工资及德语；并非从入境自动计时。",
+      "checks": [
+        "核查学历认可或适用专业条件",
+        "获得符合蓝卡薪资及职位的合同",
+        "准备德语A1/B1及合格缴费记录"
+      ],
+      "links": [
+        {
+          "title": "官方：Skilled Immigration Act",
+          "url": "https://www.make-it-in-germany.com/en/visa-recognition/skilled-immigration-act"
+        },
+        {
+          "title": "官方：Settlement Permit",
+          "url": "https://www.make-it-in-germany.com/en/arriving-living/long-term/settlement-permit"
+        }
+      ]
+    },
+    {
+      "code": "CHE",
+      "name": "瑞士",
+      "type": "residence",
+      "entry": "非EU/EFTA高技能工作许可 → C permit",
+      "target": "C定居许可",
+      "duration": "需按第三国国籍及州核查",
+      "months": null,
+      "clock": "不适用",
+      "summary": "雇主申请；非EU/EFTA高技能人才受配额及劳动力市场优先规则限制；C许可条件按具体法律与州核查。",
+      "risk": "非欧盟初级岗位准入难；本版不填未经核实的中国籍C许可年限。",
+      "checks": [
+        "确认具备高技能资历",
+        "雇主能证明当地招聘条件",
+        "向主管州核查C许可条件"
+      ],
+      "links": [
+        {
+          "title": "SEM：非EU/EFTA人才",
+          "url": "https://www.sem.admin.ch/en/non-eu-efta-nationals"
+        },
+        {
+          "title": "SEM：就业准入",
+          "url": "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"
+        }
+      ]
+    },
+    {
+      "code": "DNK",
+      "name": "丹麦",
+      "type": "residence",
+      "entry": "Positive List / 合格工作许可 → PR",
+      "target": "永久居留许可",
+      "duration": "通常8年；特定条件4年",
+      "months": 96,
+      "clock": "合格居住期",
+      "summary": "符合当期Positive List职位及学历等条件后取得工作许可；永久居留需满足居住、就业、语言及其他条件。",
+      "risk": "清单与雇佣变化；4年路径要求额外条件，不作为默认。",
+      "checks": [
+        "核查最新Positive List及学历",
+        "取得符合当地条件的雇佣",
+        "核查长期就业、语言及PR要求"
+      ],
+      "links": [
+        {
+          "title": "SIRI：Positive List",
+          "url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Positive-List-Higher-Education"
+        },
+        {
+          "title": "丹麦移民局：PR",
+          "url": "https://nyidanmark.dk/en-GB/Applying/Permanent%20residence%20permit/Permanent%20residence"
+        },
+        {
+          "title": "居住年限",
+          "url": "https://www.nyidanmark.dk/en-GB/Words-and-concepts/US/Permanent-residence/Permanent-residence---Calculating-the-length-of-legal-residence"
+        }
+      ]
+    },
+    {
+      "code": "SWE",
+      "name": "瑞典",
+      "type": "residence",
+      "entry": "Work permit → Permanent residence",
+      "target": "永久居留许可",
+      "duration": "过去7年内4年合格工作",
+      "months": 48,
+      "clock": "合格工作期",
+      "summary": "持符合条件的工作许可工作，在过去7年满足4年合格工作等要求后可随续签申请永久居留。",
+      "risk": "薪资、保险及工作许可合规，自给能力等。",
+      "checks": [
+        "核查工作合同及许可要求",
+        "维持合法工作许可与雇佣记录",
+        "核查4/7年及自给条件"
+      ],
+      "links": [
+        {
+          "title": "瑞典移民局：工作许可续签及PR",
+          "url": "https://www.migrationsverket.se/en/you-want-to-extend/work/employee-or-self-employed/employees.html"
+        }
+      ]
+    },
+    {
+      "code": "NOR",
+      "name": "挪威",
+      "type": "residence",
+      "entry": "Skilled worker → Permanent residence",
+      "target": "永久居留许可",
+      "duration": "所选技术雇员路线3年",
+      "months": 36,
+      "clock": "合格居住期",
+      "summary": "取得符合资历和当地条件的技术雇员工作许可；通常3年后可按资格申请PR。",
+      "risk": "雇主、学历及薪资，合法居住与其他PR条件需独立核查。",
+      "checks": [
+        "核查技能及工作合同",
+        "维持可计入PR的居留许可",
+        "核查语言、收入及连续居住条件"
+      ],
+      "links": [
+        {
+          "title": "UDI：Skilled workers",
+          "url": "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/"
+        },
+        {
+          "title": "UDI：居住期",
+          "url": "https://www.udi.no/en/word-definitions/calculating-the-residence-period-for-permanent-residence-permits/"
+        }
+      ]
+    },
+    {
+      "code": "FIN",
+      "name": "芬兰",
+      "type": "residence",
+      "entry": "Specialist permit → Permanent residence",
+      "target": "永久居留许可",
+      "duration": "通常6年；另有特定路径",
+      "months": 72,
+      "clock": "合格连续居住期",
+      "summary": "2026-01-08起一般路径为连续A许可6年、芬兰工作2年、芬兰语或瑞典语B1；符合条件的芬兰学历等另有专门路径。",
+      "risk": "本地语言及工作记录；本地学位路径不能仅按学位自动获批。",
+      "checks": [
+        "获得符合Specialist条件的工作",
+        "保持连续A许可及工作记录",
+        "核查适用PR路径与语言要求"
+      ],
+      "links": [
+        {
+          "title": "Migri：Specialist",
+          "url": "https://migri.fi/en/residence-permit-for-a-specialist"
+        },
+        {
+          "title": "Migri：2026 PR改革",
+          "url": "https://migri.fi/en/-/aliens-act-s-provisions-on-permanent-residence-permit-amended-as-of-8-january-2026"
+        },
+        {
+          "title": "Migri：6年路径",
+          "url": "https://migri.fi/en/permanent-residence-permit-period-of-residence"
+        }
+      ]
+    },
+    {
+      "code": "LUX",
+      "name": "卢森堡",
+      "type": "residence",
+      "entry": "EU Blue Card / 高技能就业 → EU长期居民",
+      "target": "EU长期居民身份（许可卡可续期）",
+      "duration": "通常5年",
+      "months": 60,
+      "clock": "合格居住期",
+      "summary": "取得合格工作及居留许可；5年连续合法居留、稳定收入、住房和医保等条件后申请长期居民。",
+      "risk": "工作机会及多语言环境；蓝卡跨欧盟累计另有规则。",
+      "checks": [
+        "核查蓝卡或工作许可资格",
+        "持续符合合法居住要求",
+        "核查收入、住房、保险及融入证明"
+      ],
+      "links": [
+        {
+          "title": "Guichet：高技能工作蓝卡说明",
+          "url": "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/autres/exoneration-hautement-qualifie.html"
+        },
+        {
+          "title": "Guichet：长期居民",
+          "url": "https://guichet.public.lu/en/citoyens/immigration/vivre/luxembourg/apres-5-ans/ressortissant-tiers/statut-resident-longue-duree-ressortissant-pays-tiers.html"
+        }
+      ]
+    }
+  ],
+  "nzAu": {
+    "sources": [
+      {
+        "title": "NZ citizenship：居住要求",
+        "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/requirements-for-nz-citizenship/presence-requirements/"
+      },
+      {
+        "title": "澳洲：新西兰公民入境及SCV",
+        "url": "https://immi.homeaffairs.gov.au/entering-and-leaving-australia/new-zealand-citizens/entry-requirements"
+      },
+      {
+        "title": "澳洲：SCV与公民路径",
+        "url": "https://immi.homeaffairs.gov.au/entering-and-leaving-australia/new-zealand-citizens/pathway-to-permanent-resident-and-citizenship"
+      },
+      {
+        "title": "中国国籍法",
+        "url": "https://www.nia.gov.cn/n741440/n741547/c1013967/content.html"
+      }
+    ]
+  }
+}
