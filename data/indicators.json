@@ -92,6 +92,56 @@
       "name": "UNDP · Human Development Data Center",
       "url": "https://hdr.undp.org/data-center",
       "note": "人类发展与长期生活指标。"
+    },
+    "wb_unemployment": {
+      "name": "World Bank · SL.UEM.TOTL.ZS",
+      "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
+      "note": "WDI，历史年度数据，覆盖18个候选地；台湾未纳入此API。"
+    },
+    "wb_internet": {
+      "name": "World Bank · IT.NET.USER.ZS",
+      "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "note": "WDI，历史年度数据，覆盖18个候选地；台湾未纳入此API。"
+    },
+    "wb_ageing": {
+      "name": "World Bank · SP.POP.65UP.TO.ZS",
+      "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS",
+      "note": "WDI，历史年度数据，覆盖18个候选地；台湾未纳入此API。"
+    },
+    "wb_homicide": {
+      "name": "World Bank · VC.IHR.PSRC.P5",
+      "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
+      "note": "WDI，历史年度数据，覆盖18个候选地；台湾未纳入此API。"
+    },
+    "wb_road_death": {
+      "name": "World Bank · SH.STA.TRAF.P5",
+      "url": "https://data.worldbank.org/indicator/SH.STA.TRAF.P5",
+      "note": "WDI，历史年度数据，覆盖18个候选地；台湾未纳入此API。"
+    },
+    "wb_growth": {
+      "name": "World Bank · NY.GDP.PCAP.KD.ZG",
+      "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD.ZG",
+      "note": "WDI，历史年度数据，覆盖18个候选地；台湾未纳入此API。"
+    },
+    "wb_water": {
+      "name": "World Bank · SH.H2O.SMDW.ZS",
+      "url": "https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS",
+      "note": "WDI，历史年度数据，覆盖18个候选地；台湾未纳入此API。"
+    },
+    "wb_life_expectancy": {
+      "name": "World Bank · SP.DYN.LE00.IN",
+      "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+      "note": "WDI，历史年度数据，覆盖18个候选地；台湾未纳入此API。"
+    },
+    "tw_dgbas": {
+      "name": "台湾政府侨务委员会 · 主计总处2025就业统计",
+      "url": "https://www.ocac.gov.tw/OCAC/Eng/Pages/Detail.aspx?nodeid=329&pid=83120361",
+      "note": "年度调查统计，与ILO模型估计不完全同口径。"
+    },
+    "tw_moi": {
+      "name": "台湾内政部 · 2025年底人口统计",
+      "url": "https://www.moi.gov.tw/News_Content.aspx?Create=1&n=2&s=335870",
+      "note": "年底户籍登记人口，区别于WDI年中估计。"
     }
   },
   "metrics": [
@@ -104,29 +154,164 @@
       "scope": "全国/地区",
       "sources": [
         "ilo",
-        "wdi"
+        "wdi",
+        "wb_unemployment",
+        "tw_dgbas"
       ],
       "definition": "失业人数占劳动力比例；不能替代IT求职难度。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
-        "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "CHN": {
+          "value": 4.6,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "HKG": {
+          "value": 2.8,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "TWN": {
+          "value": 3.35,
+          "year": "2025",
+          "source": "tw_dgbas",
+          "reference": "2025年度／年底官方统计",
+          "status": "verified",
+          "note": "本地调查口径，非ILO模型。"
+        },
+        "SGP": {
+          "value": 2.8,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "MYS": {
+          "value": 3.8,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "USA": {
+          "value": 4.2,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "CAN": {
+          "value": 6.9,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "GBR": {
+          "value": 4.7,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "AUS": {
+          "value": 4.1,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "NZL": {
+          "value": 5.1,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "IRL": {
+          "value": 4.6,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "NLD": {
+          "value": 3.9,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "DEU": {
+          "value": 3.7,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "CHE": {
+          "value": 4.9,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "DNK": {
+          "value": 5.5,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "SWE": {
+          "value": 8.7,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "NOR": {
+          "value": 4.6,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "FIN": {
+          "value": 9.5,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        },
+        "LUX": {
+          "value": 6.3,
+          "year": "2025",
+          "source": "wb_unemployment",
+          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+        }
       }
     },
     {
@@ -772,7 +957,7 @@
           "note": ""
         },
         "CHE": {
-          "value": 82.0,
+          "value": 82,
           "year": "2025",
           "source": "wages",
           "reference": "Table 3.10; 100 × net / gross",
@@ -812,7 +997,7 @@
           "note": ""
         },
         "LUX": {
-          "value": 68.0,
+          "value": 68,
           "year": "2025",
           "source": "wages",
           "reference": "Table 3.10; 100 × net / gross",
@@ -1792,29 +1977,156 @@
       "scope": "全国/地区",
       "sources": [
         "itu",
-        "wdi"
+        "wdi",
+        "wb_internet"
       ],
       "definition": "使用互联网的人口比例。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
+        "CHN": {
+          "value": 92,
+          "year": "2025",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "HKG": {
+          "value": 96,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "SGP": {
+          "value": 94,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "MYS": {
+          "value": 98,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "USA": {
+          "value": 95,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "CAN": {
+          "value": 94,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "GBR": {
+          "value": 95,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "AUS": {
+          "value": 96,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NZL": {
+          "value": 94,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "IRL": {
+          "value": 97,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NLD": {
+          "value": 97,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "DEU": {
+          "value": 93,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "CHE": {
+          "value": 97,
+          "year": "2025",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "DNK": {
+          "value": 100,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "SWE": {
+          "value": 96,
+          "year": "2025",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NOR": {
+          "value": 99,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "FIN": {
+          "value": 94,
+          "year": "2024",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "LUX": {
+          "value": 99,
+          "year": "2025",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        }
       }
     },
     {
@@ -2412,7 +2724,7 @@
           "note": ""
         },
         "FIN": {
-          "value": 81.0,
+          "value": 81,
           "year": "2023",
           "source": "health",
           "reference": "Table 1.4 · financial protection",
@@ -2530,7 +2842,7 @@
           "note": ""
         },
         "LUX": {
-          "value": 1.0,
+          "value": 1,
           "year": "2024",
           "source": "health",
           "reference": "Table 1.4 · service coverage",
@@ -2664,7 +2976,7 @@
           "note": ""
         },
         "IRL": {
-          "value": 8.0,
+          "value": 8,
           "year": "2020",
           "source": "health",
           "reference": "Table 1.3 · air pollution",
@@ -2688,7 +3000,7 @@
           "note": ""
         },
         "CHE": {
-          "value": 9.0,
+          "value": 9,
           "year": "2020",
           "source": "health",
           "reference": "Table 1.3 · air pollution",
@@ -2778,7 +3090,8 @@
       "direction": "high",
       "scope": "全国/地区",
       "sources": [
-        "wdi"
+        "wdi",
+        "wb_water"
       ],
       "definition": "使用安全管理饮水服务的人口比例。",
       "observations": {
@@ -2878,7 +3191,8 @@
       "scope": "全国/地区",
       "sources": [
         "health",
-        "undp"
+        "undp",
+        "wb_life_expectancy"
       ],
       "definition": "当期死亡率不变假设下出生人口预期寿命；非个人寿命预测。",
       "observations": {
@@ -2904,7 +3218,7 @@
           "note": ""
         },
         "GBR": {
-          "value": 81.0,
+          "value": 81,
           "year": "2023",
           "source": "health",
           "reference": "Table 1.2 · life expectancy",
@@ -2912,7 +3226,7 @@
           "note": ""
         },
         "AUS": {
-          "value": 83.0,
+          "value": 83,
           "year": "2023",
           "source": "health",
           "reference": "Table 1.2 · life expectancy",
@@ -2920,7 +3234,7 @@
           "note": ""
         },
         "NZL": {
-          "value": 82.0,
+          "value": 82,
           "year": "2023",
           "source": "health",
           "reference": "Table 1.2 · life expectancy",
@@ -3084,7 +3398,7 @@
           "note": ""
         },
         "NZL": {
-          "value": 9.0,
+          "value": 9,
           "year": "2022",
           "source": "health",
           "reference": "Table 1.2 · chronic disease morbidity",
@@ -3240,29 +3554,156 @@
       "scope": "全国/地区",
       "sources": [
         "unodc",
-        "wdi"
+        "wdi",
+        "wb_homicide"
       ],
       "definition": "统一定义的故意杀人受害者人数除以人口。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
+        "CHN": {
+          "value": 1,
+          "year": "2020",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "HKG": {
+          "value": 0,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "SGP": {
+          "value": 0,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "MYS": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "USA": {
+          "value": 6,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "CAN": {
+          "value": 2,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "GBR": {
+          "value": 1,
+          "year": "2021",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "AUS": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NZL": {
+          "value": 1,
+          "year": "2022",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "IRL": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NLD": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "DEU": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "CHE": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "DNK": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "SWE": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NOR": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "FIN": {
+          "value": 1,
+          "year": "2023",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "LUX": {
+          "value": 2,
+          "year": "2022",
+          "source": "wb_homicide",
+          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        }
       }
     },
     {
@@ -3307,7 +3748,8 @@
       "scope": "全国/地区",
       "sources": [
         "wdi",
-        "who"
+        "who",
+        "wb_road_death"
       ],
       "definition": "交通事故死亡人数除以人口。",
       "observations": {
@@ -3946,7 +4388,7 @@
           "note": ""
         },
         "AUS": {
-          "value": 53.0,
+          "value": 53,
           "year": "2024制度模型",
           "source": "pension",
           "reference": "Table 4.4 · male, 1× average earnings",
@@ -3970,7 +4412,7 @@
           "note": ""
         },
         "NLD": {
-          "value": 96.0,
+          "value": 96,
           "year": "2024制度模型",
           "source": "pension",
           "reference": "Table 4.4 · male, 1× average earnings",
@@ -4414,29 +4856,164 @@
       "direction": "context",
       "scope": "全国/地区",
       "sources": [
-        "wdi"
+        "wdi",
+        "wb_ageing",
+        "tw_moi"
       ],
       "definition": "老年人口占总人口比例，不能单独推断财政可持续性。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
-        "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "CHN": {
+          "value": 15,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "HKG": {
+          "value": 24,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "TWN": {
+          "value": 20.06,
+          "year": "2025",
+          "source": "tw_moi",
+          "reference": "2025年度／年底官方统计",
+          "status": "verified",
+          "note": "年底户籍登记口径。"
+        },
+        "SGP": {
+          "value": 14,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "MYS": {
+          "value": 8,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "USA": {
+          "value": 18,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "CAN": {
+          "value": 20,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "GBR": {
+          "value": 20,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "AUS": {
+          "value": 18,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NZL": {
+          "value": 18,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "IRL": {
+          "value": 16,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NLD": {
+          "value": 21,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "DEU": {
+          "value": 24,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "CHE": {
+          "value": 20,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "DNK": {
+          "value": 21,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "SWE": {
+          "value": 21,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "NOR": {
+          "value": 19,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "FIN": {
+          "value": 24,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        },
+        "LUX": {
+          "value": 16,
+          "year": "2025",
+          "source": "wb_ageing",
+          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "status": "verified",
+          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+        }
       }
     },
     {
@@ -4447,7 +5024,8 @@
       "direction": "high",
       "scope": "全国/地区",
       "sources": [
-        "wdi"
+        "wdi",
+        "wb_growth"
       ],
       "definition": "扣除通胀的人均GDP年增长；未来预测与历史分开。",
       "observations": {
@@ -4505,5 +5083,9 @@
         "LUX": null
       }
     }
-  ]
+  ],
+  "v2Update": {
+    "seeded": "2026-12-12",
+    "note": "仅本次新增指标核对；既有指标仍保留各自来源与年份。"
+  }
 }

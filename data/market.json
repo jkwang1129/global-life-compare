@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "reviewed": "2026-12-12",
+  "series": [
+    {
+      "id": "us_bls_2025",
+      "label": "美国软件开发人员工资分位（SOC 15-1252）",
+      "year": "2025-05",
+      "currency": "USD",
+      "unit": "年工资",
+      "source": "SalaryIndex 转录 BLS OEWS",
+      "url": "https://ussalaryindex.com/benchmarks/software-engineer",
+      "primary": "https://www.bls.gov/oes/current/oessrcma.htm",
+      "note": "第三方转录官方职业工资调查；未直接核对BLS原始工作簿。分位不等同于Junior/Mid/Senior；不含股权等总薪酬。地理范围为都市统计区。",
+      "rows": [
+        {
+          "city": "sanfrancisco",
+          "p25": 163500,
+          "p50": 186640,
+          "p75": 219670,
+          "p90": 273400
+        },
+        {
+          "city": "seattle",
+          "p25": 132800,
+          "p50": 167280,
+          "p75": 211860,
+          "p90": 257960
+        },
+        {
+          "city": "newyork",
+          "p25": 130650,
+          "p50": 166830,
+          "p75": 205970,
+          "p90": 224590
+        },
+        {
+          "city": "boston",
+          "p25": 131880,
+          "p50": 166090,
+          "p75": 183740,
+          "p90": 214100
+        },
+        {
+          "city": "austin",
+          "p25": 104000,
+          "p50": 134120,
+          "p75": 168730,
+          "p90": 209890
+        }
+      ]
+    }
+  ]
+}

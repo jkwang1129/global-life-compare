@@ -1,0 +1,379 @@
+{
+  "version": "2.0.0",
+  "seeded": "2026-12-12",
+  "lastRefresh": null,
+  "series": {
+    "unemployment": {
+      "indicator": "SL.UEM.TOTL.ZS",
+      "label": "总体失业率（ILO模型）",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS",
+      "points": {
+        "CHN": {
+          "2025": 4.6
+        },
+        "HKG": {
+          "2025": 2.8
+        },
+        "SGP": {
+          "2025": 2.8
+        },
+        "MYS": {
+          "2025": 3.8
+        },
+        "USA": {
+          "2025": 4.2
+        },
+        "CAN": {
+          "2025": 6.9
+        },
+        "GBR": {
+          "2025": 4.7
+        },
+        "AUS": {
+          "2025": 4.1
+        },
+        "NZL": {
+          "2025": 5.1
+        },
+        "IRL": {
+          "2025": 4.6
+        },
+        "NLD": {
+          "2025": 3.9
+        },
+        "DEU": {
+          "2025": 3.7
+        },
+        "CHE": {
+          "2025": 4.9
+        },
+        "DNK": {
+          "2025": 5.5
+        },
+        "SWE": {
+          "2025": 8.7
+        },
+        "NOR": {
+          "2025": 4.6
+        },
+        "FIN": {
+          "2025": 9.5
+        },
+        "LUX": {
+          "2025": 6.3
+        }
+      }
+    },
+    "internet": {
+      "indicator": "IT.NET.USER.ZS",
+      "label": "互联网使用率",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "url": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+      "points": {
+        "CHN": {
+          "2022": 75.6,
+          "2025": 92
+        },
+        "HKG": {
+          "2024": 96
+        },
+        "SGP": {
+          "2024": 94
+        },
+        "MYS": {
+          "2024": 98
+        },
+        "USA": {
+          "2024": 95
+        },
+        "CAN": {
+          "2022": 94,
+          "2024": 94
+        },
+        "GBR": {
+          "2024": 95
+        },
+        "AUS": {
+          "2022": 96.1,
+          "2024": 96
+        },
+        "NZL": {
+          "2022": 93.1,
+          "2024": 94
+        },
+        "IRL": {
+          "2024": 97
+        },
+        "NLD": {
+          "2024": 97
+        },
+        "DEU": {
+          "2024": 93
+        },
+        "CHE": {
+          "2025": 97
+        },
+        "DNK": {
+          "2024": 100
+        },
+        "SWE": {
+          "2025": 96
+        },
+        "NOR": {
+          "2024": 99
+        },
+        "FIN": {
+          "2024": 94
+        },
+        "LUX": {
+          "2025": 99
+        }
+      }
+    },
+    "ageing": {
+      "indicator": "SP.POP.65UP.TO.ZS",
+      "label": "65岁以上人口占比",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "url": "https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS",
+      "points": {
+        "CHN": {
+          "2025": 15
+        },
+        "HKG": {
+          "2025": 24
+        },
+        "SGP": {
+          "2025": 14
+        },
+        "MYS": {
+          "2025": 8
+        },
+        "USA": {
+          "2025": 18
+        },
+        "CAN": {
+          "2025": 20
+        },
+        "GBR": {
+          "2025": 20
+        },
+        "AUS": {
+          "2025": 18
+        },
+        "NZL": {
+          "2025": 18
+        },
+        "IRL": {
+          "2025": 16
+        },
+        "NLD": {
+          "2025": 21
+        },
+        "DEU": {
+          "2025": 24
+        },
+        "CHE": {
+          "2025": 20
+        },
+        "DNK": {
+          "2025": 21
+        },
+        "SWE": {
+          "2025": 21
+        },
+        "NOR": {
+          "2025": 19
+        },
+        "FIN": {
+          "2025": 24
+        },
+        "LUX": {
+          "2025": 16
+        }
+      }
+    },
+    "homicide": {
+      "indicator": "VC.IHR.PSRC.P5",
+      "label": "故意杀人率",
+      "unit": "每10万人/年",
+      "min": 0,
+      "max": 200,
+      "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5",
+      "points": {
+        "CHN": {
+          "2020": 1
+        },
+        "HKG": {
+          "2023": 0
+        },
+        "SGP": {
+          "2023": 0
+        },
+        "MYS": {
+          "2023": 1
+        },
+        "USA": {
+          "2023": 6
+        },
+        "CAN": {
+          "2023": 2
+        },
+        "GBR": {
+          "2021": 1
+        },
+        "AUS": {
+          "2023": 1
+        },
+        "NZL": {
+          "2022": 1
+        },
+        "IRL": {
+          "2023": 1
+        },
+        "NLD": {
+          "2023": 1
+        },
+        "DEU": {
+          "2023": 1
+        },
+        "CHE": {
+          "2023": 1
+        },
+        "DNK": {
+          "2023": 1
+        },
+        "SWE": {
+          "2023": 1
+        },
+        "NOR": {
+          "2023": 1
+        },
+        "FIN": {
+          "2023": 1
+        },
+        "LUX": {
+          "2022": 2
+        }
+      }
+    },
+    "road_death": {
+      "indicator": "SH.STA.TRAF.P5",
+      "label": "道路交通死亡率",
+      "unit": "每10万人/年",
+      "min": 0,
+      "max": 200,
+      "url": "https://data.worldbank.org/indicator/SH.STA.TRAF.P5",
+      "points": {
+        "CHN": {},
+        "HKG": {},
+        "SGP": {},
+        "MYS": {},
+        "USA": {},
+        "CAN": {},
+        "GBR": {},
+        "AUS": {},
+        "NZL": {},
+        "IRL": {},
+        "NLD": {},
+        "DEU": {},
+        "CHE": {},
+        "DNK": {},
+        "SWE": {},
+        "NOR": {},
+        "FIN": {},
+        "LUX": {}
+      }
+    },
+    "growth": {
+      "indicator": "NY.GDP.PCAP.KD.ZG",
+      "label": "实际人均GDP增长",
+      "unit": "%/年",
+      "min": -100,
+      "max": 100,
+      "url": "https://data.worldbank.org/indicator/NY.GDP.PCAP.KD.ZG",
+      "points": {
+        "CHN": {},
+        "HKG": {},
+        "SGP": {},
+        "MYS": {},
+        "USA": {},
+        "CAN": {},
+        "GBR": {},
+        "AUS": {},
+        "NZL": {},
+        "IRL": {},
+        "NLD": {},
+        "DEU": {},
+        "CHE": {},
+        "DNK": {},
+        "SWE": {},
+        "NOR": {},
+        "FIN": {},
+        "LUX": {}
+      }
+    },
+    "water": {
+      "indicator": "SH.H2O.SMDW.ZS",
+      "label": "安全管理饮水服务覆盖",
+      "unit": "%",
+      "min": 0,
+      "max": 100,
+      "url": "https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS",
+      "points": {
+        "CHN": {},
+        "HKG": {},
+        "SGP": {},
+        "MYS": {},
+        "USA": {},
+        "CAN": {},
+        "GBR": {},
+        "AUS": {},
+        "NZL": {},
+        "IRL": {},
+        "NLD": {},
+        "DEU": {},
+        "CHE": {},
+        "DNK": {},
+        "SWE": {},
+        "NOR": {},
+        "FIN": {},
+        "LUX": {}
+      }
+    },
+    "life_expectancy": {
+      "indicator": "SP.DYN.LE00.IN",
+      "label": "出生时预期寿命",
+      "unit": "岁",
+      "min": 0,
+      "max": 120,
+      "url": "https://data.worldbank.org/indicator/SP.DYN.LE00.IN",
+      "points": {
+        "CHN": {},
+        "HKG": {},
+        "SGP": {},
+        "MYS": {},
+        "USA": {},
+        "CAN": {},
+        "GBR": {},
+        "AUS": {},
+        "NZL": {},
+        "IRL": {},
+        "NLD": {},
+        "DEU": {},
+        "CHE": {},
+        "DNK": {},
+        "SWE": {},
+        "NOR": {},
+        "FIN": {},
+        "LUX": {}
+      }
+    }
+  }
+}

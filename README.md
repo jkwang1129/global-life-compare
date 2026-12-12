@@ -1,12 +1,33 @@
-# Global Life Compare · V1.6.0
+# Global Life Compare · V2.0.0
 
 面向长期工作、定居和退休的19地、63城交互式比较工具。纯静态 HTML/CSS/JavaScript，无后端、无 API Key、无第三方运行时依赖。
 
 ## 运行 / 部署
 
 - 本地：双击 `index.html` 即可使用（原始数据和脚本已内嵌；外部来源链接需要联网）。
-- GitHub Pages：把本项目的文件和目录放入原仓库根目录，提交至 `main`，保持 Settings → Pages → Deploy from a branch → `main` / `(root)`。已有 Pages 配置无需重新设置。
+- GitHub Pages：静态站点可继续从 main / root 部署。要让定时更新后的数据也自动发布，请在 Settings → Pages → Build and deployment → Source 选择 GitHub Actions，启用仓库内的发布工作流。无需购买服务器、域名或 API Key。
 - V1.0 文件无需保留在部署根目录，但建议在 Git 中保存上一版本的 commit/tag，便于回退。
+
+## V2.0 数据治理与个人工作台
+
+- 新增74个国家指标观测：4个指标的18地WDI网页数据，以及台湾本地2项统计；最新观测由179增至253，仍有缺口。WDI网页种子精度有限，自动刷新后使用API原始值。历史种子76点，未虚构历史序列。
+- 新增美国5座都市区软件开发人员P25/P50/P75/P90年度工资调查参考（第三方转录BLS，原始工作簿尚未直接核对），与原招聘数据保持分离，可手动导入现金流。
+- 8条WDI年度系列自动采集配置、分页与范围校验、缺失保护、来源隔离、历史记录、CSV导出、覆盖率看板；台湾未纳入WDI API。
+- 本地个人档案可显式保存、导入导出、应用城市和年龄；模块快照保存18/6项权重与V1.3/V1.4输入，移民自查及压力冲击不在快照范围。数据不会由本工具发送至服务器。
+- GitHub Actions工作流含每月刷新、手动触发、构建及回归测试；实际运行和Pages发布需要仓库权限及配置支持。刷新失败不提交数据。所有税务、移民及主观评分不会被WDI刷新改写。
+
+### 自动更新 / 本地维护
+
+```bash
+python scripts/refresh_data.py --check  # 联网检查，不写文件
+python scripts/refresh_data.py          # 联网采集并保存
+python scripts/build.py
+python tests/refresh_test.py
+node tests/platform_test.cjs
+```
+
+WDI接口不需要API Key。历史数据和国家证据的更新经过验证后进入Git；年度发布滞后不视为数据错误。自动化不保证实时，也不替代人工校对。
+浏览器测试使用 `pip install playwright` 和 `python -m playwright install chromium`。详情见 METHODOLOGY.md。
 
 ## V1.6 新功能
 
@@ -108,7 +129,7 @@ scripts/build.py          # 标准库构建及基础数据校验
 | V1.4 | 终身工作时间、自由时间及财富模拟 | 基础版完成；确定性情景模型 |
 | V1.5 | 技术移民及永久居留路径 | 基础版完成；代表路径及情景规划 |
 | V1.6 | 失业、疾病及退休压力测试 | 基础版完成；确定性多事件情景 |
-| V2.0 | 官方数据更新、历史趋势、个人档案 | 待开发 |
+| V2.0 | 官方数据更新、历史趋势、个人档案 | 已实现；数据与部署仍需验收 |
 
 ## 验证
 

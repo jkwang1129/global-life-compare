@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import json
 r=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);page=b.new_page(viewport={'width':1000,'height':900},accept_downloads=True); errs=[];page.on('pageerror',lambda x:errs.append(str(x)))
+ b=p.chromium.launch(args=['--no-sandbox']);page=b.new_page(viewport={'width':1000,'height':900},accept_downloads=True); errs=[];page.on('pageerror',lambda x:errs.append(str(x)))
  page.set_content((r/'index.html').read_text());page.wait_for_selector('#ctRanking .ct-rank'); assert page.locator('#glRanking .glrank').count()==19
  assert page.locator('#ctA option').count()==63
  assert '63' in page.locator('#ctCount').inner_text();assert page.locator('#ctRanking .ct-rank').count()==12

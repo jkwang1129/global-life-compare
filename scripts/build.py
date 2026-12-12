@@ -63,5 +63,28 @@ migration_payload=json.dumps(migration,ensure_ascii=False,separators=(',',':')).
 html=html.replace('__MIGRATION_DATA__',migration_payload).replace('__MIGRATION_JS__',(ROOT/'src/migration.js').read_text(encoding='utf-8'))
 assert html.count('__STRESS_JS__')==1
 html=html.replace('__STRESS_JS__',(ROOT/'src/stress.js').read_text(encoding='utf-8'))
+history=json.loads((ROOT/'data/history.json').read_text(encoding='utf-8'))
+market=json.loads((ROOT/'data/market.json').read_text(encoding='utf-8'))
+assert history['version']==market['version']=='2.0.0'
+for key,series in history['series'].items():
+    assert key in {m['id'] for m in data['metrics']}
+    assert set(series['points'])==set(data['countryCodes'])-{'TWN'}
+    assert series['url'].startswith('https://')
+    for points in series['points'].values():
+        for year,value in points.items():
+            assert year.isdigit() and 2000<=int(year)<=2100
+            assert type(value) in (int,float) and series['min']<=value<=series['max']
+for series in market['series']:
+    assert series['url'].startswith('https://') and series['primary'].startswith('https://')
+    assert len({r['city'] for r in series['rows']})==len(series['rows'])
+    for row in series['rows']:
+        assert row['city'] in ids
+        vals=[row[k] for k in ('p25','p50','p75','p90')]
+        assert vals==sorted(vals) and all(type(v) in (int,float) and v>0 for v in vals)
+for token,obj in [('__HISTORY_DATA__',history),('__MARKET_DATA__',market)]:
+    assert html.count(token)==1
+    html=html.replace(token,json.dumps(obj,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
+assert html.count('__PLATFORM_JS__')==1
+html=html.replace('__PLATFORM_JS__',(ROOT/'src/platform.js').read_text(encoding='utf-8'))
 (ROOT/'index.html').write_text(html,encoding='utf-8')
 print('Built index.html')
