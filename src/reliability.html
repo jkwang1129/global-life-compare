@@ -1,0 +1,14 @@
+<section class="section" id="reliabilitySection">
+ <div class="notice"><strong>综合分是情景判断，不是客观统计排名。</strong><p class="small">本页使用当前国家评价的18维权重。原始证据不自动改写国别评分、城市评分或社会融入自评；更换候选组或权重会改变局部证据指数。</p><a href="#globalLife19">修改共享权重 →</a></div>
+ <h2>排名敏感性</h2><p class="small muted">逐一将每个非零权重乘以 1 ± 扰动幅度，再归一化；城市模型额外遍历五种城市代理融合比例（0%、25%、50%、75%、100%）。仅测试指定情景，不是置信区间或现实概率；没有测试评分本身的不确定性。</p>
+ <div class="grid2"><label>比较范围<select id="rbModel"><option value="country">19个国家及地区</option><option value="city">63城 · 共享18维模型</option></select></label><label>单项权重相对扰动 <strong id="rbDeltaLabel">±25%</strong><input id="rbDelta" type="range" min="0" max="100" step="5" value="25"></label></div>
+ <div class="grid3" id="rbStats"></div><h3>重点候选对比</h3><div class="grid2"><label>A<select id="rbA"></select></label><label>B<select id="rbB"></select></label></div><div id="rbPair" aria-live="polite"></div>
+ <details open><summary>全部候选的排名与分数范围</summary><p class="small muted">基线按当前综合分排序；并列使用竞赛排名（1、1、3），前三情景数可因并列超过三个候选。</p><div id="rbRanking"></div></details>
+ <div class="divider"><h2>证据质量与局部相对指数</h2><p class="small muted">仅允许有明确年度、同系列来源、所有所选候选均有数值、方向明确的审慎代理指标；同一维度内等权后再按已有维度的个人权重加权。不同维度参考年可以不同，历史数据不等于当前。工作时长、养老金制度模型等仅保留作背景，不直接进入指数。覆盖率不是可信度概率。</p>
+ <div class="ev-tools"><button type="button" id="rbDefault">澳新英美加</button><button type="button" id="rbAll">全部19地</button><a href="#evidence">完整指标库 →</a></div>
+ <details open><summary>选择同一比较组（至少2地）</summary><div id="rbCohort" class="rb-cohort"></div></details>
+ <div class="grid3" id="rbEvidenceStats"></div><p id="rbEvidenceStatus" class="notice" aria-live="polite"></p><div id="rbEvidenceRanking"></div>
+ <details><summary>18个维度的证据缺口及权重</summary><div id="rbDims"></div></details>
+ <details><summary>逐指标审计 · 值、年份、来源、排除原因</summary><label class="rb-country"><input id="rbShowMissing" type="checkbox"> 同时显示全部无数值的指标</label><div id="rbAudit"></div></details>
+ <p class="small muted">单项采用组选区内 min–max：最优100、最弱0，同值50。数值对候选组敏感；不跨组比较。当前规则只检查项目现有记录的元数据，不等于重新核验外部原表。局部指数发布门槛为至少3个正权重维度且覆盖至少25%当前权重（产品规则，不是统计显著性）。</p><button type="button" id="rbExport">导出本次分析 JSON</button></div>
+</section>

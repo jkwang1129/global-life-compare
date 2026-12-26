@@ -42,13 +42,13 @@ with sync_playwright() as p:
     assert page.locator('#v2Stats').is_visible()
     assert not page.locator('#marketSection').is_visible()
     page.goto(url+'#all')
-    assert page.locator('main > section.section:visible').count() == 13
+    assert page.locator('main > section.section:visible').count() == 14
     for width in [375, 320]:
         page.set_viewport_size({'width': width, 'height': 850})
         page.goto(url+'#overview')
         assert page.locator('#appNavSelect').is_visible()
         assert not page.locator('.app-sidebar').is_visible()
-        for route in ['overview','globalLife19','citySection','financeSection','migrationSection','lifetimeSection','stressSection','evidence','historySection','marketSection','platformSection','profileSection']:
+        for route in ['overview','globalLife19','reliabilitySection','citySection','financeSection','migrationSection','lifetimeSection','stressSection','evidence','historySection','marketSection','platformSection','profileSection']:
             page.select_option('#appNavSelect', route)
             assert page.locator('#'+route).is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,route,page.evaluate('document.documentElement.scrollWidth'))

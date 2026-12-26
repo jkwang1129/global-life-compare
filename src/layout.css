@@ -12,3 +12,11 @@ body{font-size:15px;background:var(--page)}[hidden]{display:none!important}.app-
 .app-sidebar details.app-nav-research{margin:0;padding:0;border:0}.app-nav-research>summary{list-style:revert;cursor:pointer;margin-bottom:3px}.app-nav-research>summary:hover{color:var(--viz-accent)}.app-related{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--viz-border);padding-top:14px;margin-top:20px}.app-related a{padding:7px 10px;border:1px solid var(--viz-border);border-radius:6px;text-decoration:none;font-size:12px}.app-related>span{font-size:12px;color:var(--viz-muted);font-weight:600}
 
 .score-table td:first-child{white-space:normal;min-width:145px}.score-table small{display:block;color:var(--viz-muted);font-size:11px}.score-table th{white-space:nowrap}#glCompare .comp-row{grid-template-columns:minmax(0,1fr) minmax(96px,auto)}#glCompare .comp-row span{text-align:right;white-space:nowrap}#ctShared p{margin:6px 0}#ctShared a{align-self:center;font-size:13px}
+
+/* Reliability panel: keep long evidence tables horizontally scrollable. */
+.rb-cohort{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:6px 12px;margin:12px 0}
+.rb-country{display:flex;align-items:center;gap:6px;font-size:14px;padding:4px}
+.rb-country input{width:auto;min-width:16px;margin:0}
+.rb-audit{margin:8px 0}.rb-audit .small{margin:6px 0;overflow-wrap:anywhere}
+#reliabilitySection #rbRanking .v2-table-wrap{max-height:420px;overflow:auto}
+#reliabilitySection input[type=range]{width:100%}
