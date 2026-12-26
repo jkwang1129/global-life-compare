@@ -45,14 +45,15 @@
     let list=countries.map(c=>({...c,o:m.observations[c.code]}));
     if(e('evRange').value==='known')list=list.filter(c=>c.o);
     let sort=e('evOrder').value;if(sort!=='original')list.sort((a,b)=>a.o===null?b.o===null?0:1:b.o===null?-1:(sort==='asc'?a.o.value-b.o.value:b.o.value-a.o.value));
-    const max=Math.max(1,...list.filter(c=>c.o).map(c=>c.o.value));
-    e('evRows').innerHTML=list.map(c=>`<div class="ev-obs"><span>${esc(c.name)}</span>${c.o?`<div class="track" role="img" aria-label="${esc(c.name)} ${fmt(c.o.value)} ${esc(m.unit)}"><i style="width:${Math.max(0,c.o.value/max*100)}%"></i></div><strong>${fmt(c.o.value)}</strong><div class="meta">${esc(c.o.year)} · ${status[c.o.status]} · ${sourceLink(c.o.source)} · ${esc(c.o.reference)}${c.o.note?' · '+esc(c.o.note):''}</div>`:`<span class="muted small">—</span><strong class="muted small">待采集</strong>`}</div>`).join('')||'<p class="muted small">当前指标没有已采集数值。切回全部19地可见缺失情况。</p>';
+    const signed=list.some(c=>c.o&&c.o.value<0),max=Math.max(1,...list.filter(c=>c.o).map(c=>Math.abs(c.o.value)));
+    const bar=v=>signed?'margin-left:'+(v<0?50-50*Math.abs(v)/max:50)+'%;width:'+50*Math.abs(v)/max+'%;'+(v<0?'background:#c46d57;':''):'width:'+v/max*100+'%';
+    e('evRows').innerHTML=list.map(c=>`<div class="ev-obs"><span>${esc(c.name)}</span>${c.o?`<div class="track" role="img" aria-label="${esc(c.name)} ${fmt(c.o.value)} ${esc(m.unit)}"><i style="${bar(c.o.value)}"></i></div><strong>${fmt(c.o.value)}</strong><div class="meta">${esc(c.o.year)} · ${status[c.o.status]} · ${sourceLink(c.o.source)} · ${esc(c.o.reference)}${c.o.note?' · '+esc(c.o.note):''}</div>`:`<span class="muted small">—</span><strong class="muted small">待采集</strong>`}</div>`).join('')||'<p class="muted small">当前指标没有已采集数值。切回全部19地可见缺失情况。</p>';
   }
   function drawPair(){
     const m=metric();if(!m)return;
     const pair=[e('evA').value,e('evB').value].map(code=>({name:countries.find(c=>c.code===code).name,o:m.observations[code]}));
     e('evPair').innerHTML=pair.map(c=>`<div class="panel"><p>${esc(c.name)}</p><strong>${c.o?fmt(c.o.value):'—'}</strong><p class="small muted">${c.o?`${esc(m.unit)} · ${esc(c.o.year)}`:'待采集，不作推断'}</p></div>`).join('');
-    if(pair.every(c=>c.o))e('evPair').innerHTML+=`<p class="small muted" style="grid-column:1/-1">${pair[0].o.year===pair[1].o.year?'数值差（A − B）：'+fmt(pair[0].o.value-pair[1].o.value)+' '+esc(m.unit):'参考年不同，不直接计算差值。'}</p>`;
+    if(pair.every(c=>c.o))e('evPair').innerHTML+=`<p class="small muted" style="grid-column:1/-1">${pair[0].o.year===pair[1].o.year&&pair[0].o.source===pair[1].o.source?'数值差（A − B）：'+fmt(pair[0].o.value-pair[1].o.value)+' '+esc(m.unit):'参考期或数据来源不同，不直接计算差值。'}</p>`;
   }
   function saveFile(name,type,data){const url=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
   function selectDim(i){dim=i;selected=null;e('evSearch').value='';e('evStatus').value='all';drawDims();drawMetrics();}
@@ -62,7 +63,7 @@
   e('evStatus').addEventListener('change',drawMetrics);e('evSearch').addEventListener('input',drawMetrics);
   e('evRange').addEventListener('change',drawRows);e('evOrder').addEventListener('change',drawRows);
   e('evA').addEventListener('change',drawPair);e('evB').addEventListener('change',drawPair);
-  e('evJSON').addEventListener('click',()=>saveFile('indicators-v1.1.json','application/json;charset=utf-8',JSON.stringify(evidenceData,null,2)));
-  e('evCSV').addEventListener('click',()=>{const rows=[['dimension','indicator_id','indicator','definition','country_code','country','unit','scope','direction','value','reference_year','status','source','source_url','table_reference','research_sources']];for(let m of metrics)for(let c of countries){const o=m.observations[c.code];rows.push([names[m.dimension],m.id,m.label,m.definition,c.code,c.name,m.unit,m.scope,m.direction,o?.value??'',o?.year??'',o?.status??'missing',o?sources[o.source].name:'',o?sources[o.source].url:'',o?.reference??'',m.sources.map(id=>sources[id].url).join(' | ')])}const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');saveFile('indicators-v1.1.csv','text/csv;charset=utf-8','\ufeff'+csv)});
+  e('evJSON').addEventListener('click',()=>saveFile('indicators-v2.3.json','application/json;charset=utf-8',JSON.stringify(evidenceData,null,2)));
+  e('evCSV').addEventListener('click',()=>{const rows=[['dimension','indicator_id','indicator','definition','country_code','country','unit','scope','direction','value','reference_year','status','source','source_url','table_reference','observation_note','research_sources']];for(let m of metrics)for(let c of countries){const o=m.observations[c.code];rows.push([names[m.dimension],m.id,m.label,m.definition,c.code,c.name,m.unit,m.scope,m.direction,o?.value??'',o?.year??'',o?.status??'missing',o?sources[o.source].name:'',o?sources[o.source].url:'',o?.reference??'',o?.note??'',m.sources.map(id=>sources[id].url).join(' | ')])}const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');saveFile('indicators-v2.3.csv','text/csv;charset=utf-8','\ufeff'+csv)});
   drawDims();drawMetrics();
 })();

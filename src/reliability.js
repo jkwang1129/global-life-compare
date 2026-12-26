@@ -30,7 +30,7 @@ const GLCReliability=(()=>{
    lowScenario:result.scenarios[diffs.indexOf(Math.min(...diffs))],highScenario:result.scenarios[diffs.indexOf(Math.max(...diffs))]};
  }
  // Explicit proxy allowlist, not an assertion that the corresponding dimension is measured in full.
- const proxies={unemployment:'总体劳动市场代理，非SWE就业率',net_ppp:'单身无孩平均工资模型；不重复计入税前收入',internet:'普及率是基础设施的局部代理',care_satisfaction:'调查满意度，不等同临床质量',care_finance:'医疗融资代理，不等同个人实际费用',care_coverage:'资格覆盖，不代表新移民资格',unmet_care:'可及性代理',pm25:'空气污染代理，历史年份可能较早',life_expectancy:'人群健康结果',diabetes:'慢病代理',homicide:'极端暴力风险代理，不代表所有治安风险'};
+ const proxies={unemployment:'总体劳动市场代理，非SWE就业率',net_ppp:'单身无孩平均工资模型；不重复计入税前收入',internet:'普及率是基础设施的局部代理',care_satisfaction:'调查满意度，不等同临床质量',care_finance:'医疗融资代理，不等同个人实际费用',care_coverage:'资格覆盖，不代表新移民资格',unmet_care:'可及性代理',pm25:'空气污染代理，历史年份可能较早',life_expectancy:'人群健康结果',diabetes:'慢病代理',homicide:'极端暴力风险代理，不代表所有治安风险',older_employment:'55–64岁总体就业，非SWE职业韧性',long_hours:'实际每周49小时以上的已知工时就业者比例',price_level:'同年消费PPP/汇率，非负担能力',water:'安全管理饮水覆盖，不等于自来水口感',healthy_life:'WHO健康寿命模型估计',night_safety:'居民主观安全感，不等同犯罪概率',support:'一般社会支持调查，非移民专属',rule_of_law:'独立感知及专家调查，非法治客观事实',oldage_poverty:'老年相对收入贫困，非养老金资格'};
  function evidence(db,codes,weights){
   if(codes.length<2||new Set(codes).size!==codes.length||!codes.every(c=>db.countryCodes.includes(c)))throw Error('Select at least two distinct countries');
   const w=normalize(weights), audit=db.metrics.map(m=>{
@@ -96,7 +96,7 @@ if(typeof document!=='undefined')(()=>{
  }
  $('rbModel').addEventListener('change',setOptions);$('rbDelta').addEventListener('input',drawSensitivity);['rbA','rbB'].forEach(id=>$(id).addEventListener('change',drawPair));$('rbCohort').addEventListener('change',drawEvidence);$('rbShowMissing').addEventListener('change',drawEvidence);
  for(const [id,select] of [['rbDefault',defaultCountries],['rbAll',codes]])$(id).addEventListener('click',()=>{root.querySelectorAll('[data-rb-country]').forEach(e=>e.checked=select.includes(e.value));drawEvidence()});
- $('rbExport').addEventListener('click',()=>{const output={version:'2.2.0',weights:GLCReliability.normalize(w),model:$('rbModel').value,perturbation:Number($('rbDelta').value)/100,scenarioCount:latest.scenarios.length,scenarios:latest.scenarios,ranking:latest.records,pair:{a:$('rbA').value,b:$('rbB').value,...GLCReliability.pair(latest,$('rbA').value,$('rbB').value)},cohort:selected(),evidence:empirical};const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='glc-reliability-v2.2.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+ $('rbExport').addEventListener('click',()=>{const output={version:'2.3.0',weights:GLCReliability.normalize(w),model:$('rbModel').value,perturbation:Number($('rbDelta').value)/100,scenarioCount:latest.scenarios.length,scenarios:latest.scenarios,ranking:latest.records,pair:{a:$('rbA').value,b:$('rbB').value,...GLCReliability.pair(latest,$('rbA').value,$('rbB').value)},cohort:selected(),evidence:empirical};const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='glc-reliability-v2.2.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
  document.addEventListener('glc:weights',()=>{drawSensitivity();drawEvidence()});
  setOptions();drawEvidence();
 })();

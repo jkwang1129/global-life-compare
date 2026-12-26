@@ -10,11 +10,11 @@ const city=R.sensitivity([A,B],w,.25,true);near(city.records.find(x=>x.id==='a')
 assert.ok(city.records.every(x=>x.best<=x.rank&&x.rank<=x.worst&&x.min<=x.score&&x.score<=x.max));
 assert.throws(()=>R.sensitivity([A,B],w.map(()=>0)));assert.throws(()=>R.sensitivity([A,A],w));assert.throws(()=>R.scenarios(w,1.01,false));
 const e=R.evidence(db,['AUS','NZL'],w),by=id=>e.audit.find(x=>x.metric.id===id);
-assert.ok(by('unemployment').eligible);assert.ok(by('net_ppp').eligible);assert.equal(by('gross_ppp').eligible,false);
-assert.equal(by('homicide').eligible,false);assert.ok(by('homicide').reasons.includes('非同一明确年度'));
+assert.ok(by('net_ppp').eligible);assert.ok(by('price_level').eligible);assert.ok(by('healthy_life').eligible);assert.ok(by('rule_of_law').eligible);assert.equal(by('migrant_gap').eligible,false);assert.equal(by('life_satisfaction').eligible,false);assert.equal(by('gross_ppp').eligible,false);
+const mismatch=JSON.parse(JSON.stringify(db));mismatch.metrics.find(m=>m.id==='homicide').observations.AUS.year='2000';mismatch.metrics.find(m=>m.id==='homicide').observations.NZL.year='2001';const rejected=R.evidence(mismatch,['AUS','NZL'],w).audit.find(x=>x.metric.id==='homicide');assert.equal(rejected.eligible,false);assert.ok(rejected.reasons.includes('非同一明确年度'));
 assert.equal(by('hours').eligible,false);assert.equal(by('care_finance').eligible,false);
 assert.equal(e.group.length,18);assert.ok(e.enough);assert.ok(e.rows.every(x=>x.score>=0&&x.score<=100));assert.ok(e.coverage<1);
 const all=R.evidence(db,db.countryCodes,w);assert.equal(all.enough,false);assert.ok(all.rows.every(x=>x.score===null));
-const copy=JSON.parse(JSON.stringify(db));const u=copy.metrics.find(m=>m.id==='unemployment');u.observations.AUS.value=u.observations.NZL.value;const equal=R.evidence(copy,['AUS','NZL'],w);assert.deepEqual(equal.audit.find(x=>x.metric.id==='unemployment').scores,[50,50]);
+const copy=JSON.parse(JSON.stringify(db));const u=copy.metrics.find(m=>m.id==='unemployment');u.observations.AUS={...u.observations.NZL};const equal=R.evidence(copy,['AUS','NZL'],w);assert.deepEqual(equal.audit.find(x=>x.metric.id==='unemployment').scores,[50,50]);
 assert.throws(()=>R.evidence(db,['AUS','AUS'],w));assert.throws(()=>R.evidence(db,['AUS'],w));
 console.log('PASS: sensitivity baseline/rank ties/weight scenarios/city shares; evidence eligibility, exclusions, normalization and insufficient coverage');

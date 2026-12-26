@@ -1,6 +1,7 @@
 """Regenerate a self-contained offline index.html; Python standard library only."""
 from pathlib import Path
 import json
+import math
 ROOT=Path(__file__).resolve().parents[1]
 data=json.loads((ROOT/'data/indicators.json').read_text(encoding='utf-8'))
 assert len(data['countryCodes'])==19 and len(set(data['countryCodes']))==19
@@ -11,7 +12,7 @@ for m in data['metrics']:
     assert all(s in data['sources'] for s in m['sources'])
     for v in m['observations'].values():
         if v is not None:
-            assert isinstance(v['value'],(int,float)) and v['source'] in data['sources'] and v['year'] and v['reference']
+            assert type(v['value']) in (int,float) and math.isfinite(v['value']) and v['source'] in m['sources'] and v['source'] in data['sources'] and v['year'] and v['reference'] and v['status'] in ('verified','derived')
 html=(ROOT/'src/index.template.html').read_text(encoding='utf-8')
 assert html.count('__INDICATOR_DATA__')==html.count('__EVIDENCE_JS__')==1
 payload=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')

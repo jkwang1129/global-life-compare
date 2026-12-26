@@ -4,7 +4,7 @@
  <div class="grid2"><label>比较范围<select id="rbModel"><option value="country">19个国家及地区</option><option value="city">63城 · 共享18维模型</option></select></label><label>单项权重相对扰动 <strong id="rbDeltaLabel">±25%</strong><input id="rbDelta" type="range" min="0" max="100" step="5" value="25"></label></div>
  <div class="grid3" id="rbStats"></div><h3>重点候选对比</h3><div class="grid2"><label>A<select id="rbA"></select></label><label>B<select id="rbB"></select></label></div><div id="rbPair" aria-live="polite"></div>
  <details open><summary>全部候选的排名与分数范围</summary><p class="small muted">基线按当前综合分排序；并列使用竞赛排名（1、1、3），前三情景数可因并列超过三个候选。</p><div id="rbRanking"></div></details>
- <div class="divider"><h2>证据质量与局部相对指数</h2><p class="small muted">仅允许有明确年度、同系列来源、所有所选候选均有数值、方向明确的审慎代理指标；同一维度内等权后再按已有维度的个人权重加权。不同维度参考年可以不同，历史数据不等于当前。工作时长、养老金制度模型等仅保留作背景，不直接进入指数。覆盖率不是可信度概率。</p>
+ <div class="divider"><h2>证据质量与局部相对指数</h2><p class="small muted">仅允许有明确年度、同系列来源、所有所选候选均有数值、方向明确的审慎代理指标；同一维度内等权后再按已有维度的个人权重加权。不同维度参考年可以不同，历史数据不等于当前。平均年度工时、较早的交通死亡数据、养老金制度模型等仅保留作背景，不直接进入指数。覆盖率不是可信度概率。</p>
  <div class="ev-tools"><button type="button" id="rbDefault">澳新英美加</button><button type="button" id="rbAll">全部19地</button><a href="#evidence">完整指标库 →</a></div>
  <details open><summary>选择同一比较组（至少2地）</summary><div id="rbCohort" class="rb-cohort"></div></details>
  <div class="grid3" id="rbEvidenceStats"></div><p id="rbEvidenceStatus" class="notice" aria-live="polite"></p><div id="rbEvidenceRanking"></div>

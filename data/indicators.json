@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "2.3.0",
   "reviewed": "2026-12-12",
   "countryCodes": [
     "CHN",
@@ -142,6 +142,76 @@
       "name": "台湾内政部 · 2025年底人口统计",
       "url": "https://www.moi.gov.tw/News_Content.aspx?Create=1&n=2&s=335870",
       "note": "年底户籍登记人口，区别于WDI年中估计。"
+    },
+    "wb_consumption_prices": {
+      "name": "World Bank · WDI household consumption PPP / official exchange rate",
+      "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP",
+      "note": "同年居民及为居民服务的非营利机构最终消费PPP除以官方汇率（PA.NUS.FCRF）×100；美国=100；非城市物价、非购买力排名。汇率：https://data.worldbank.org/indicator/PA.NUS.FCRF"
+    },
+    "wb_wgi_scores": {
+      "name": "World Bank · Worldwide Governance Indicators, governance scores",
+      "url": "https://data.worldbank.org/indicator/GOV_WGI_GE_SC",
+      "note": "政府效能与政治稳定分开；政治稳定：https://data.worldbank.org/indicator/GOV_WGI_PV_SC；基于多来源感知数据，非客观风险概率。"
+    },
+    "wb_fin_hardship": {
+      "name": "World Bank · SDG 3.8.2 financial hardship (revised)",
+      "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/SH_UHC_FH40",
+      "note": "自付医疗开支超过可酌情支配预算40%的财务困难指标；不与旧10%/25%总预算定义混用。"
+    },
+    "who_hale": {
+      "name": "WHO · Global Health Observatory HALE",
+      "url": "https://ghoapi.azureedge.net/api/WHOSIS_000002",
+      "note": "出生时健康预期寿命；WHO模型估计，双性别。"
+    },
+    "ilo_age": {
+      "name": "ILOSTAT · Employment-to-population ratio by age",
+      "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_DWAP_SEX_AGE_RT_A&format=.csv&timefrom=2022",
+      "note": "国家劳动力调查，双性别；优先2024共同参考年。"
+    },
+    "ilo_long_hours": {
+      "name": "ILOSTAT · Employment by actual weekly hours",
+      "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_TEMP_SEX_HOW_NB_A&format=.csv&timefrom=2022",
+      "note": "双性别、实际工时；同源同年49+小时人数 / 已知工时就业人数。不同于OECD 50+通常工时。"
+    },
+    "ilo_migrant": {
+      "name": "ILOSTAT · Employment-to-population ratio by country of birth",
+      "url": "https://rplumber.ilo.org/data/indicator/?id=EMP_DWAP_SEX_AGE_CBR_RT_A&format=.csv&timefrom=2016",
+      "note": "双性别25–54岁，出生地分类；本国出生减国外出生，带符号，不简单判断优劣。"
+    },
+    "ilo_collective_history": {
+      "name": "ILOSTAT · Collective bargaining coverage (historical)",
+      "url": "https://rplumber.ilo.org/data/indicator/?id=ILR_CBCT_NOC_RT_A&format=.csv&timefrom=2015",
+      "note": "历史记录，国别覆盖与统计来源可能不同；不代表当前劳动法。"
+    },
+    "whr_2026": {
+      "name": "World Happiness Report 2026 · Figure 2.1",
+      "url": "https://files.worldhappiness.report/WHR26_Data_Figure_2.1.xlsx",
+      "note": "2023–2025 Cantril阶梯生活评价三年调查均值；非官方政府统计，抽样有不确定性。"
+    },
+    "wjp_2026": {
+      "name": "World Justice Project · Rule of Law Index 2026",
+      "url": "https://worldjusticeproject.org/rule-of-law-index/downloads/WJPIndex2026.pdf",
+      "note": "独立研究报告，问卷结合专家调查；评分非法律文本或未来政治风险。"
+    },
+    "oecd_night": {
+      "name": "OECD · How’s Life? Current well-being, feeling safe at night",
+      "url": "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.WISE.WDP&df%5Bid%5D=DSD_HSL%40DF_HSL_CWB&df%5Bvs%5D=1.0&pd=2022%2C2024&vw=tb&dq=.10_2.._T._T._T.",
+      "note": "15岁及以上居民夜间独行安全感调查；2023发布列，非犯罪统计。"
+    },
+    "oecd_support": {
+      "name": "OECD · How’s Life? Current well-being, social support",
+      "url": "https://data-explorer.oecd.org/vis?df%5Bag%5D=OECD.WISE.WDP&df%5Bid%5D=DSD_HSL%40DF_HSL_CWB&df%5Bvs%5D=1.0&pd=2022%2C2024&vw=tb&dq=.7_1.._T._T._T.",
+      "note": "15岁及以上居民报告遇到困难时有亲友可依靠；从正向比例换算缺乏支持。"
+    },
+    "oecd_oldage": {
+      "name": "OECD · Pensions at a Glance 2025, Table 7.2",
+      "url": "https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/old-age-income-poverty_3cd946d7.html",
+      "note": "65岁以上人口，低于全国等值可支配收入中位数50%的比例；各国年份见表7.1。"
+    },
+    "demographia_2026": {
+      "name": "Demographia · International Housing Affordability 2026",
+      "url": "https://www.demographia.com/dhi.pdf",
+      "note": "2025第三季度都市区中位房价/中位家庭税前收入；独立研究，住宅市场定义不同。"
     }
   },
   "metrics": [
@@ -161,20 +231,20 @@
       "definition": "失业人数占劳动力比例；不能替代IT求职难度。",
       "observations": {
         "CHN": {
-          "value": 4.6,
+          "value": 4.615,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "HKG": {
-          "value": 2.8,
+          "value": 2.799,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "TWN": {
           "value": 3.35,
@@ -185,132 +255,132 @@
           "note": "本地调查口径，非ILO模型。"
         },
         "SGP": {
-          "value": 2.8,
+          "value": 2.818,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "MYS": {
-          "value": 3.8,
+          "value": 3.764,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "USA": {
-          "value": 4.2,
+          "value": 4.198,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "CAN": {
-          "value": 6.9,
+          "value": 6.907,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "GBR": {
-          "value": 4.7,
+          "value": 4.746,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "AUS": {
-          "value": 4.1,
+          "value": 4.09,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NZL": {
-          "value": 5.1,
+          "value": 5.076,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "IRL": {
-          "value": 4.6,
+          "value": 4.632,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NLD": {
-          "value": 3.9,
+          "value": 3.874,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "DEU": {
-          "value": 3.7,
+          "value": 3.711,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "CHE": {
-          "value": 4.9,
+          "value": 4.873,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "DNK": {
-          "value": 5.5,
+          "value": 5.529,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "SWE": {
-          "value": 8.7,
+          "value": 8.694,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NOR": {
-          "value": 4.6,
+          "value": 4.637,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "FIN": {
-          "value": 9.5,
+          "value": 9.461,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "LUX": {
-          "value": 6.3,
+          "value": 6.343,
           "year": "2025",
           "source": "wb_unemployment",
-          "reference": "SL.UEM.TOTL.ZS · World Bank 网页最新值",
+          "reference": "SL.UEM.TOTL.ZS · WDI API",
           "status": "verified",
-          "note": "ILO模型估计，网页显示到一位小数；非IT失业率。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         }
       }
     },
@@ -422,29 +492,149 @@
       "direction": "high",
       "scope": "全国/地区",
       "sources": [
-        "ilo"
+        "ilo",
+        "ilo_age"
       ],
       "definition": "该年龄就业人数占同年龄人口比例。",
       "observations": {
         "CHN": null,
-        "HKG": null,
+        "HKG": {
+          "value": 57.582,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:231；R1:3513 ；非ILO全球模型。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "SGP": {
+          "value": 70.417,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:5873；R1:3513 ；非ILO全球模型。"
+        },
+        "MYS": {
+          "value": 46.472,
+          "year": "2022",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:544；T3:94 I20:4077；非ILO全球模型。"
+        },
+        "USA": {
+          "value": 64.062,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:453；R1:3513_T2:85 ；非ILO全球模型。"
+        },
+        "CAN": {
+          "value": 64.383,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:147；R1:3513 ；非ILO全球模型。"
+        },
+        "GBR": {
+          "value": 65.966,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:666；R1:3513 ；非ILO全球模型。"
+        },
+        "AUS": {
+          "value": 67.76,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:518；R1:3513 ；非ILO全球模型。"
+        },
+        "NZL": {
+          "value": 77.744,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:117；R1:2382 ；非ILO全球模型。"
+        },
+        "IRL": {
+          "value": 68.106,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:772；R1:3513 ；非ILO全球模型。"
+        },
+        "NLD": {
+          "value": 74.974,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:2236；R1:3513 ；非ILO全球模型。"
+        },
+        "DEU": {
+          "value": 75.055,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:2242；R1:3513 ；非ILO全球模型。"
+        },
+        "CHE": {
+          "value": 75.201,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:253；R1:3513 ；非ILO全球模型。"
+        },
+        "DNK": {
+          "value": 75.02,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:2487；R1:3513 ；非ILO全球模型。"
+        },
+        "SWE": {
+          "value": 78.149,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:2519；R1:3513 ；非ILO全球模型。"
+        },
+        "NOR": {
+          "value": 73.567,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:2250；R1:3513 ；非ILO全球模型。"
+        },
+        "FIN": {
+          "value": 71.68,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:2486；R1:3513 ；非ILO全球模型。"
+        },
+        "LUX": {
+          "value": 48.466,
+          "year": "2024",
+          "source": "ilo_age",
+          "reference": "EMP_DWAP_SEX_AGE_RT / AGE_AGGREGATE_Y55-64",
+          "status": "verified",
+          "note": "国家统计来源代码 BA:2261；R1:3513 ；非ILO全球模型。"
+        }
       }
     },
     {
@@ -1273,35 +1463,127 @@
     {
       "id": "long_hours",
       "dimension": 3,
-      "label": "长工时就业者占比",
+      "label": "实际每周工作49小时及以上占比",
       "unit": "%",
       "direction": "low",
       "scope": "全国/地区",
       "sources": [
         "well",
-        "ilo"
+        "ilo",
+        "ilo_long_hours"
       ],
-      "definition": "采用固定阈值（例如每周50小时及以上）及一致人口分母。",
+      "definition": "实际每周≥49小时就业者数除以已知实际工时的就业者数；同一来源、同年，非SWE专属或通常工时。",
       "observations": {
         "CHN": null,
         "HKG": null,
         "TWN": null,
         "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
+        "MYS": {
+          "value": 11.94,
+          "year": "2022",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=1837.7；已知工时人数=15391.800；未知工时=0（千人）。国家统计来源代码 BA:544；T3:94 I20:4077；非ILO全球模型。"
+        },
+        "USA": {
+          "value": 11.42,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=18420.152；已知工时人数=161345.529；未知工时=0（千人）。国家统计来源代码 BA:453；R1:3513_T2:85 ；非ILO全球模型。"
+        },
+        "CAN": {
+          "value": 8.31,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=1712.418；已知工时人数=20607.274；未知工时=123.268（千人）。国家统计来源代码 BA:147；R1:3513 ；非ILO全球模型。"
+        },
+        "GBR": {
+          "value": 9.03,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=2971.635；已知工时人数=32909.762；未知工时=478.315（千人）。国家统计来源代码 BA:666；R1:3513 ；非ILO全球模型。"
+        },
         "AUS": null,
         "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "IRL": {
+          "value": 7.72,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=204.033；已知工时人数=2641.549；未知工时=109.706（千人）。国家统计来源代码 BA:772；R1:3513 ；非ILO全球模型。"
+        },
+        "NLD": {
+          "value": 5.33,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=524.108；已知工时人数=9827.895；未知工时=38.014（千人）。国家统计来源代码 BA:2236；R1:3513 ；非ILO全球模型。"
+        },
+        "DEU": {
+          "value": 4.49,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=1911.006；已知工时人数=42537.209；未知工时=286.989（千人）。国家统计来源代码 BA:2242；R1:3513 ；非ILO全球模型。"
+        },
+        "CHE": {
+          "value": 9.12,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=410.538；已知工时人数=4503.862；未知工时=371.621（千人）。国家统计来源代码 BA:253；R1:3513 ；非ILO全球模型。"
+        },
+        "DNK": {
+          "value": 5.58,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=168.175；已知工时人数=3013.885；未知工时=65.37（千人）。国家统计来源代码 BA:2487；R1:3513 ；非ILO全球模型。"
+        },
+        "SWE": {
+          "value": 5.45,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=286.39；已知工时人数=5253.906；未知工时=48.933（千人）。国家统计来源代码 BA:2519；R1:3513 ；非ILO全球模型。"
+        },
+        "NOR": {
+          "value": 5.24,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=149.093；已知工时人数=2846.055；未知工时=61.782（千人）。国家统计来源代码 BA:2250；R1:3513 ；非ILO全球模型。"
+        },
+        "FIN": {
+          "value": 6.15,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=154.906；已知工时人数=2517.213；未知工时=103.991（千人）。国家统计来源代码 BA:2486；R1:3513 ；非ILO全球模型。"
+        },
+        "LUX": {
+          "value": 6.24,
+          "year": "2024",
+          "source": "ilo_long_hours",
+          "reference": "EMP_TEMP_SEX_HOW_NB · HOW_BANDS_HGE49",
+          "status": "derived",
+          "note": "49+小时=18.029；已知工时人数=289.046；未知工时=34.846（千人）。国家统计来源代码 BA:2261；R1:3513 ；非ILO全球模型。"
+        }
       }
     },
     {
@@ -1511,28 +1793,127 @@
       "direction": "context",
       "scope": "全国/地区",
       "sources": [
-        "ilo"
+        "ilo",
+        "ilo_collective_history"
       ],
       "definition": "受集体协议覆盖的雇员比例；不直接等于个人体验。",
       "observations": {
-        "CHN": null,
+        "CHN": {
+          "value": 45.0,
+          "year": "2017",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 FI:783；S9:66 T32:3477_T32:3504；非ILO全球模型。"
+        },
         "HKG": null,
         "TWN": null,
         "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
+        "MYS": {
+          "value": 0.4,
+          "year": "2018",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 XX:8295；S9:66 ；非ILO全球模型。"
+        },
+        "USA": {
+          "value": 12.1,
+          "year": "2020",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 BA:453；S9:66 ；非ILO全球模型。"
+        },
+        "CAN": {
+          "value": 31.3,
+          "year": "2020",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 BA:147；S9:66 ；非ILO全球模型。"
+        },
+        "GBR": {
+          "value": 26.9,
+          "year": "2019",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 BA:666；S9:66 T32:3476；非ILO全球模型。"
+        },
+        "AUS": {
+          "value": 61.2,
+          "year": "2018",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 DA:603；S9:66 T32:3476；非ILO全球模型。"
+        },
+        "NZL": {
+          "value": 18.6,
+          "year": "2020",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 FX:8276；S9:66 ；非ILO全球模型。"
+        },
         "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
+        "NLD": {
+          "value": 75.6,
+          "year": "2019",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 FX:6365；S9:66 ；非ILO全球模型。"
+        },
+        "DEU": {
+          "value": 51.8,
+          "year": "2019",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 DA:311；S9:66 ；非ILO全球模型。"
+        },
+        "CHE": {
+          "value": 47.7,
+          "year": "2018",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 XX:8285；S9:66 ；非ILO全球模型。"
+        },
+        "DNK": {
+          "value": 80.3,
+          "year": "2018",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 FH:8254；S9:66 ；非ILO全球模型。"
+        },
+        "SWE": {
+          "value": 90.0,
+          "year": "2019",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 FX:2533；S9:66 ；非ILO全球模型。"
+        },
+        "NOR": {
+          "value": 69.0,
+          "year": "2017",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 FX:639；S9:66 ；非ILO全球模型。"
+        },
+        "FIN": {
+          "value": 89.2,
+          "year": "2018",
+          "source": "ilo_collective_history",
+          "reference": "ILR_CBCT_NOC_RT",
+          "status": "verified",
+          "note": "历史统计，不代表当前覆盖率。国家统计来源代码 FX:3511；S9:66 ；非ILO全球模型。"
+        },
         "LUX": null
       }
     },
@@ -1606,26 +1987,83 @@
     {
       "id": "price_income",
       "dimension": 5,
-      "label": "房价收入比",
+      "label": "代表都市区房价收入比",
       "unit": "倍",
       "direction": "low",
       "scope": "代表城市",
       "sources": [
-        "house"
+        "house",
+        "demographia_2026"
       ],
-      "definition": "典型住宅价格除以家庭年度收入；记录房型及口径。",
+      "definition": "同一都市区住宅中位价除以家庭税前年收入中位数；采用Demographia市场定义，不是全国值，城市及季度见说明。",
       "observations": {
         "CHN": null,
-        "HKG": null,
+        "HKG": {
+          "value": 14.1,
+          "year": "2025 Q3",
+          "source": "demographia_2026",
+          "reference": "Tables 3–4 · Median Multiple",
+          "status": "verified",
+          "note": "香港都市区；中位住宅价格 / 中位家庭税前年收入，房型与市场边界见报告。"
+        },
         "TWN": null,
-        "SGP": null,
+        "SGP": {
+          "value": 4.3,
+          "year": "2025 Q3",
+          "source": "demographia_2026",
+          "reference": "Tables 3–4 · Median Multiple",
+          "status": "verified",
+          "note": "新加坡都市区；中位住宅价格 / 中位家庭税前年收入，房型与市场边界见报告。"
+        },
         "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
+        "USA": {
+          "value": 6.9,
+          "year": "2025 Q3",
+          "source": "demographia_2026",
+          "reference": "Tables 3–4 · Median Multiple",
+          "status": "verified",
+          "note": "西雅图都市区；中位住宅价格 / 中位家庭税前年收入，房型与市场边界见报告。"
+        },
+        "CAN": {
+          "value": 7.6,
+          "year": "2025 Q3",
+          "source": "demographia_2026",
+          "reference": "Tables 3–4 · Median Multiple",
+          "status": "verified",
+          "note": "多伦多都市区；中位住宅价格 / 中位家庭税前年收入，房型与市场边界见报告。"
+        },
+        "GBR": {
+          "value": 8.5,
+          "year": "2025 Q3",
+          "source": "demographia_2026",
+          "reference": "Tables 3–4 · Median Multiple",
+          "status": "verified",
+          "note": "大伦敦都市区；中位住宅价格 / 中位家庭税前年收入，房型与市场边界见报告。"
+        },
+        "AUS": {
+          "value": 9.5,
+          "year": "2025 Q3",
+          "source": "demographia_2026",
+          "reference": "Tables 3–4 · Median Multiple",
+          "status": "verified",
+          "note": "墨尔本都市区；中位住宅价格 / 中位家庭税前年收入，房型与市场边界见报告。"
+        },
+        "NZL": {
+          "value": 7.7,
+          "year": "2025 Q3",
+          "source": "demographia_2026",
+          "reference": "Tables 3–4 · Median Multiple",
+          "status": "verified",
+          "note": "奥克兰都市区；中位住宅价格 / 中位家庭税前年收入，房型与市场边界见报告。"
+        },
+        "IRL": {
+          "value": 4.9,
+          "year": "2025 Q3",
+          "source": "demographia_2026",
+          "reference": "Tables 3–4 · Median Multiple",
+          "status": "verified",
+          "note": "都柏林都市区；中位住宅价格 / 中位家庭税前年收入，房型与市场边界见报告。"
+        },
         "NLD": null,
         "DEU": null,
         "CHE": null,
@@ -1739,33 +2177,160 @@
       "id": "price_level",
       "dimension": 6,
       "label": "消费价格水平",
-      "unit": "指数",
+      "unit": "指数（美国=100）",
       "direction": "low",
       "scope": "全国/地区",
       "sources": [
-        "wdi"
+        "wdi",
+        "wb_consumption_prices"
       ],
-      "definition": "购买力平价与市场汇率的价格水平比，需记录消费篮子。",
+      "definition": "居民及为居民服务的非营利机构最终消费PPP / 同年官方市场汇率 ×100；反映相对价格水平，不等于负担能力。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
+        "CHN": {
+          "value": 48.12,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=3.45955804342707；官方汇率=7.18984737402171；同年、当地币/美元口径。"
+        },
+        "HKG": {
+          "value": 73.97,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=5.76759042860511；官方汇率=7.79708333333333；同年、当地币/美元口径。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "SGP": {
+          "value": 78.31,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=1.02381459225381；官方汇率=1.30745；同年、当地币/美元口径。"
+        },
+        "MYS": {
+          "value": 33.39,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=1.43063372521877；官方汇率=4.28442415048243；同年、当地币/美元口径。"
+        },
+        "USA": {
+          "value": 100.0,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=1；官方汇率=1；同年、当地币/美元口径。"
+        },
+        "CAN": {
+          "value": 90.16,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=1.260483；官方汇率=1.39810565893901；同年、当地币/美元口径。"
+        },
+        "GBR": {
+          "value": 92.37,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=0.701529；官方汇率=0.759473957338607；同年、当地币/美元口径。"
+        },
+        "AUS": {
+          "value": 94.37,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=1.464593；官方汇率=1.5519978866485；同年、当地币/美元口径。"
+        },
+        "NZL": {
+          "value": 88.89,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=1.529087；官方汇率=1.72010833333333；同年、当地币/美元口径。"
+        },
+        "IRL": {
+          "value": 102.15,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=0.903963；官方汇率=0.88496895841236；同年、当地币/美元口径。"
+        },
+        "NLD": {
+          "value": 86.71,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=0.767344；官方汇率=0.88496895841236；同年、当地币/美元口径。"
+        },
+        "DEU": {
+          "value": 81.23,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=0.718883；官方汇率=0.88496895841236；同年、当地币/美元口径。"
+        },
+        "CHE": {
+          "value": 128.17,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=1.065544；官方汇率=0.831355833333333；同年、当地币/美元口径。"
+        },
+        "DNK": {
+          "value": 104.53,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=6.921663；官方汇率=6.62182508333333；同年、当地币/美元口径。"
+        },
+        "SWE": {
+          "value": 90.51,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=8.889005；官方汇率=9.82070570950185；同年、当地币/美元口径。"
+        },
+        "NOR": {
+          "value": 96.21,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=10.001321；官方汇率=10.3958333333333；同年、当地币/美元口径。"
+        },
+        "FIN": {
+          "value": 90.63,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=0.80201；官方汇率=0.88496895841236；同年、当地币/美元口径。"
+        },
+        "LUX": {
+          "value": 98.65,
+          "year": "2025",
+          "source": "wb_consumption_prices",
+          "reference": "PA.NUS.PRVT.PP / PA.NUS.FCRF",
+          "status": "derived",
+          "note": "PPP=0.873002；官方汇率=0.88496895841236；同年、当地币/美元口径。"
+        }
       }
     },
     {
@@ -1983,149 +2548,149 @@
       "definition": "使用互联网的人口比例。",
       "observations": {
         "CHN": {
-          "value": 92,
+          "value": 91.8,
           "year": "2025",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "HKG": {
-          "value": 96,
+          "value": 95.75536971,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "TWN": null,
         "SGP": {
-          "value": 94,
-          "year": "2024",
+          "value": 97.36776388,
+          "year": "2025",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "MYS": {
-          "value": 98,
-          "year": "2024",
+          "value": 98.28006046,
+          "year": "2025",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "USA": {
-          "value": 95,
+          "value": 94.69380188,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "CAN": {
-          "value": 94,
+          "value": 94.353302,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "GBR": {
-          "value": 95,
+          "value": 95.4720993,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "AUS": {
-          "value": 96,
+          "value": 96.13140106,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NZL": {
-          "value": 94,
+          "value": 93.51930237,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "IRL": {
-          "value": 97,
+          "value": 97.18769836,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NLD": {
-          "value": 97,
+          "value": 97.00679779,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "DEU": {
-          "value": 93,
-          "year": "2024",
+          "value": 94.58132765,
+          "year": "2025",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "CHE": {
-          "value": 97,
+          "value": 97.32103855,
           "year": "2025",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "DNK": {
-          "value": 100,
+          "value": 99.76915157,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "SWE": {
-          "value": 96,
+          "value": 95.76629783,
           "year": "2025",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NOR": {
           "value": 99,
           "year": "2024",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "FIN": {
-          "value": 94,
-          "year": "2024",
-          "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
-          "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
-        },
-        "LUX": {
-          "value": 99,
+          "value": 94.12793151,
           "year": "2025",
           "source": "wb_internet",
-          "reference": "IT.NET.USER.ZS · World Bank 网页最新值",
+          "reference": "IT.NET.USER.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "LUX": {
+          "value": 99.12902211,
+          "year": "2025",
+          "source": "wb_internet",
+          "reference": "IT.NET.USER.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         }
       }
     },
@@ -2887,34 +3452,91 @@
     {
       "id": "catastrophic",
       "dimension": 9,
-      "label": "灾难性医疗支出",
+      "label": "自付医疗支出导致财务困难（新版SDG）",
       "unit": "%",
       "direction": "low",
       "scope": "全国/地区",
       "sources": [
-        "who"
+        "who",
+        "wb_fin_hardship"
       ],
-      "definition": "在统一阈值下因医疗支出导致财务困难的人口占比。",
+      "definition": "自付医疗支出超过可酌情支配预算（扣除社会贫困线后）40%的人口比例；新版SDG 3.8.2，不与旧口径混合。",
       "observations": {
-        "CHN": null,
+        "CHN": {
+          "value": 33.55,
+          "year": "2018",
+          "source": "wb_fin_hardship",
+          "reference": "SH_UHC_FH40",
+          "status": "verified",
+          "note": "住户调查；不同参考年；不代表当前个人医疗账单。"
+        },
         "HKG": null,
         "TWN": null,
         "SGP": null,
-        "MYS": null,
-        "USA": null,
+        "MYS": {
+          "value": 17.82,
+          "year": "2022",
+          "source": "wb_fin_hardship",
+          "reference": "SH_UHC_FH40",
+          "status": "verified",
+          "note": "住户调查；不同参考年；不代表当前个人医疗账单。"
+        },
+        "USA": {
+          "value": 6.81,
+          "year": "2023",
+          "source": "wb_fin_hardship",
+          "reference": "SH_UHC_FH40",
+          "status": "verified",
+          "note": "住户调查；不同参考年；不代表当前个人医疗账单。"
+        },
         "CAN": null,
-        "GBR": null,
+        "GBR": {
+          "value": 7.47,
+          "year": "2021",
+          "source": "wb_fin_hardship",
+          "reference": "SH_UHC_FH40",
+          "status": "verified",
+          "note": "住户调查；不同参考年；不代表当前个人医疗账单。"
+        },
         "AUS": null,
         "NZL": null,
         "IRL": null,
-        "NLD": null,
+        "NLD": {
+          "value": 3.17,
+          "year": "2015",
+          "source": "wb_fin_hardship",
+          "reference": "SH_UHC_FH40",
+          "status": "verified",
+          "note": "住户调查；不同参考年；不代表当前个人医疗账单。"
+        },
         "DEU": null,
-        "CHE": null,
+        "CHE": {
+          "value": 10.31,
+          "year": "2017",
+          "source": "wb_fin_hardship",
+          "reference": "SH_UHC_FH40",
+          "status": "verified",
+          "note": "住户调查；不同参考年；不代表当前个人医疗账单。"
+        },
         "DNK": null,
         "SWE": null,
         "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "FIN": {
+          "value": 10.15,
+          "year": "2016",
+          "source": "wb_fin_hardship",
+          "reference": "SH_UHC_FH40",
+          "status": "verified",
+          "note": "住户调查；不同参考年；不代表当前个人医疗账单。"
+        },
+        "LUX": {
+          "value": 14.13,
+          "year": "2023",
+          "source": "wb_fin_hardship",
+          "reference": "SH_UHC_FH40",
+          "status": "verified",
+          "note": "住户调查；不同参考年；不代表当前个人医疗账单。"
+        }
       }
     },
     {
@@ -3096,24 +3718,136 @@
       "definition": "使用安全管理饮水服务的人口比例。",
       "observations": {
         "CHN": null,
-        "HKG": null,
+        "HKG": {
+          "value": 100,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
+        "SGP": {
+          "value": 100,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "MYS": {
+          "value": 94.700361858312,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "USA": {
+          "value": 97.5676884437325,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "CAN": {
+          "value": 96.890322656349,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "GBR": {
+          "value": 99.8229506760395,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
         "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "NZL": {
+          "value": 100,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "IRL": {
+          "value": 96.1250111631294,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "NLD": {
+          "value": 99.9595063956065,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "DEU": {
+          "value": 99.9172979459354,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "CHE": {
+          "value": 96.6999968881937,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "DNK": {
+          "value": 99.9188271389611,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "SWE": {
+          "value": 99.7607966673045,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "NOR": {
+          "value": 99.0624830632163,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "FIN": {
+          "value": 99.646796710852,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "LUX": {
+          "value": 99.6530550152333,
+          "year": "2024",
+          "source": "wb_water",
+          "reference": "SH.H2O.SMDW.ZS · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        }
       }
     },
     {
@@ -3196,11 +3930,39 @@
       ],
       "definition": "当期死亡率不变假设下出生人口预期寿命；非个人寿命预测。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
+        "CHN": {
+          "value": 78.017,
+          "year": "2024",
+          "source": "wb_life_expectancy",
+          "reference": "SP.DYN.LE00.IN · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "HKG": {
+          "value": 85.3926829268293,
+          "year": "2024",
+          "source": "wb_life_expectancy",
+          "reference": "SP.DYN.LE00.IN · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
+        "SGP": {
+          "value": 83.3463414634146,
+          "year": "2024",
+          "source": "wb_life_expectancy",
+          "reference": "SP.DYN.LE00.IN · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "MYS": {
+          "value": 76.821,
+          "year": "2024",
+          "source": "wb_life_expectancy",
+          "reference": "SP.DYN.LE00.IN · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
         "USA": {
           "value": 78.4,
           "year": "2023",
@@ -3323,29 +4085,149 @@
       "direction": "high",
       "scope": "全国/地区",
       "sources": [
-        "who"
+        "who",
+        "who_hale"
       ],
-      "definition": "按健康损失调整的预期寿命；不同于总寿命。",
+      "definition": "出生时健康预期寿命（HALE），WHO双性别模型估计；含健康损失调整。",
       "observations": {
-        "CHN": null,
+        "CHN": {
+          "value": 68.0,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 63.2–72.6 年。"
+        },
         "HKG": null,
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "SGP": {
+          "value": 72.9,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 69.3–76.1 年。"
+        },
+        "MYS": {
+          "value": 65.5,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 61.9–69.0 年。"
+        },
+        "USA": {
+          "value": 64.6,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 60.9–67.9 年。"
+        },
+        "CAN": {
+          "value": 67.9,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 63.7–71.8 年。"
+        },
+        "GBR": {
+          "value": 68.2,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 64.4–71.4 年。"
+        },
+        "AUS": {
+          "value": 69.5,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 65.4–73.0 年。"
+        },
+        "NZL": {
+          "value": 68.0,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 64.0–71.7 年。"
+        },
+        "IRL": {
+          "value": 70.2,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 66.3–73.8 年。"
+        },
+        "NLD": {
+          "value": 68.8,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 65.0–72.3 年。"
+        },
+        "DEU": {
+          "value": 69.1,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 65.2–72.6 年。"
+        },
+        "CHE": {
+          "value": 71.2,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 67.2–74.7 年。"
+        },
+        "DNK": {
+          "value": 70.3,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 66.5–73.6 年。"
+        },
+        "SWE": {
+          "value": 70.6,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 66.8–73.9 年。"
+        },
+        "NOR": {
+          "value": 70.4,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 66.5–73.8 年。"
+        },
+        "FIN": {
+          "value": 69.4,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 65.6–72.7 年。"
+        },
+        "LUX": {
+          "value": 71.4,
+          "year": "2023",
+          "source": "who_hale",
+          "reference": "WHOSIS_000002 · SEX_BTSX",
+          "status": "verified",
+          "note": "WHO模型估计；不确定区间 67.1–75.4 年。"
+        }
       }
     },
     {
@@ -3560,149 +4442,149 @@
       "definition": "统一定义的故意杀人受害者人数除以人口。",
       "observations": {
         "CHN": {
-          "value": 1,
+          "value": 0.5018560705357,
           "year": "2020",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "HKG": {
-          "value": 0,
+          "value": 0.376205815214825,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "TWN": null,
         "SGP": {
-          "value": 0,
+          "value": 0.0690954942050905,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "MYS": {
-          "value": 1,
+          "value": 0.734492430713877,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "USA": {
-          "value": 6,
+          "value": 5.76340794073065,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "CAN": {
-          "value": 2,
+          "value": 1.97968887560784,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "GBR": {
-          "value": 1,
+          "value": 1.11868407522333,
           "year": "2021",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "AUS": {
-          "value": 1,
+          "value": 0.854406035826682,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NZL": {
-          "value": 1,
+          "value": 1.46149415952832,
           "year": "2022",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "IRL": {
-          "value": 1,
+          "value": 0.654270171245596,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NLD": {
-          "value": 1,
+          "value": 0.690893081283378,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "DEU": {
-          "value": 1,
+          "value": 0.910722780231795,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "CHE": {
-          "value": 1,
+          "value": 0.597481940544685,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "DNK": {
-          "value": 1,
+          "value": 0.840599404536194,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "SWE": {
-          "value": 1,
+          "value": 1.14675703743944,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NOR": {
-          "value": 1,
+          "value": 0.724747049690651,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "FIN": {
-          "value": 1,
+          "value": 0.98193498501344,
           "year": "2023",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "LUX": {
-          "value": 2,
+          "value": 1.5306610542428,
           "year": "2022",
           "source": "wb_homicide",
-          "reference": "VC.IHR.PSRC.P5 · World Bank 网页最新值",
+          "reference": "VC.IHR.PSRC.P5 · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         }
       }
     },
@@ -3753,25 +4635,144 @@
       ],
       "definition": "交通事故死亡人数除以人口。",
       "observations": {
-        "CHN": null,
+        "CHN": {
+          "value": 17.4,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
         "HKG": null,
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "SGP": {
+          "value": 2.1,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "MYS": {
+          "value": 22.5,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "USA": {
+          "value": 12.7,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "CAN": {
+          "value": 5.3,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "GBR": {
+          "value": 3.2,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "AUS": {
+          "value": 4.9,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "NZL": {
+          "value": 9.6,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "IRL": {
+          "value": 3.1,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "NLD": {
+          "value": 4,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "DEU": {
+          "value": 3.8,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "CHE": {
+          "value": 2.2,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "DNK": {
+          "value": 3.7,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "SWE": {
+          "value": 3.1,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "NOR": {
+          "value": 2.1,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "FIN": {
+          "value": 3.9,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "LUX": {
+          "value": 4.1,
+          "year": "2019",
+          "source": "wb_road_death",
+          "reference": "SH.STA.TRAF.P5 · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        }
       }
     },
     {
@@ -3782,7 +4783,8 @@
       "direction": "high",
       "scope": "全国/地区",
       "sources": [
-        "well"
+        "well",
+        "oecd_night"
       ],
       "definition": "自报夜间独行感到安全的居民比例。",
       "observations": {
@@ -3791,20 +4793,118 @@
         "TWN": null,
         "SGP": null,
         "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "USA": {
+          "value": 73.09,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "CAN": {
+          "value": 73.89,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "GBR": {
+          "value": 76.15,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "AUS": {
+          "value": 69.13,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "NZL": {
+          "value": 59.71,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "IRL": {
+          "value": 77.72,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "NLD": {
+          "value": 83.83,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "DEU": {
+          "value": 78.45,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "CHE": {
+          "value": 86.37,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "DNK": {
+          "value": 87.08,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "SWE": {
+          "value": 81.07,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "NOR": {
+          "value": 91.99,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "FIN": {
+          "value": 87.04,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        },
+        "LUX": {
+          "value": 88.33,
+          "year": "2023",
+          "source": "oecd_night",
+          "reference": "DSD_HSL@DF_HSL_CWB · 10_2 · 2023列",
+          "status": "verified",
+          "note": "调查估计，非当年犯罪概率；旧版1.0的参考期标签。"
+        }
       }
     },
     {
@@ -3882,7 +4982,8 @@
       "direction": "low",
       "scope": "全国/地区",
       "sources": [
-        "well"
+        "well",
+        "oecd_support"
       ],
       "definition": "遇困难时无亲友可求助的调查对象比例。",
       "observations": {
@@ -3891,20 +4992,118 @@
         "TWN": null,
         "SGP": null,
         "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "USA": {
+          "value": 11.96,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=88.04%；100减正向比例，调查估计。"
+        },
+        "CAN": {
+          "value": 8.42,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=91.58%；100减正向比例，调查估计。"
+        },
+        "GBR": {
+          "value": 12.53,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=87.47%；100减正向比例，调查估计。"
+        },
+        "AUS": {
+          "value": 8.09,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=91.91%；100减正向比例，调查估计。"
+        },
+        "NZL": {
+          "value": 5.58,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=94.42%；100减正向比例，调查估计。"
+        },
+        "IRL": {
+          "value": 8.63,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=91.37%；100减正向比例，调查估计。"
+        },
+        "NLD": {
+          "value": 7.81,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=92.19%；100减正向比例，调查估计。"
+        },
+        "DEU": {
+          "value": 9.47,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=90.53%；100减正向比例，调查估计。"
+        },
+        "CHE": {
+          "value": 10.77,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=89.23%；100减正向比例，调查估计。"
+        },
+        "DNK": {
+          "value": 5.7,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=94.3%；100减正向比例，调查估计。"
+        },
+        "SWE": {
+          "value": 6.2,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=93.8%；100减正向比例，调查估计。"
+        },
+        "NOR": {
+          "value": 6.09,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=93.91%；100减正向比例，调查估计。"
+        },
+        "FIN": {
+          "value": 3.94,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=96.06%；100减正向比例，调查估计。"
+        },
+        "LUX": {
+          "value": 12.14,
+          "year": "2023",
+          "source": "oecd_support",
+          "reference": "DSD_HSL@DF_HSL_CWB · 7_1 · 2023列",
+          "status": "derived",
+          "note": "正向社会支持=87.86%；100减正向比例，调查估计。"
+        }
       }
     },
     {
@@ -3943,35 +5142,134 @@
     {
       "id": "migrant_gap",
       "dimension": 13,
-      "label": "移民就业差距",
+      "label": "25–54岁本国出生与国外出生就业率差",
       "unit": "百分点",
-      "direction": "low",
+      "direction": "context",
       "scope": "全国/地区",
       "sources": [
         "ilo",
-        "well"
+        "well",
+        "ilo_migrant"
       ],
-      "definition": "本地出生者与外出生者就业率差距，需匹配年龄等口径。",
+      "definition": "同年同源本国出生就业率减国外出生就业率，带符号；非国籍、种族、签证或SWE分组，不能解释为歧视程度。",
       "observations": {
         "CHN": null,
         "HKG": null,
         "TWN": null,
         "SGP": null,
         "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "USA": {
+          "value": 3.268,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=81.447%；国外出生=78.179%。国家统计来源代码 BA:453；R1:3513_T2:85 ；非ILO全球模型。"
+        },
+        "CAN": {
+          "value": 5.337,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=85.744%；国外出生=80.407%。国家统计来源代码 BA:147；S4:34_S5:38 ；非ILO全球模型。"
+        },
+        "GBR": {
+          "value": 2.756,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=84.885%；国外出生=82.129%。国家统计来源代码 BA:666；R1:3513 ；非ILO全球模型。"
+        },
+        "AUS": {
+          "value": 1.354,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=84.89%；国外出生=83.536%。国家统计来源代码 BA:518；R1:3513 ；非ILO全球模型。"
+        },
+        "NZL": {
+          "value": -3.294,
+          "year": "2022",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=84.635%；国外出生=87.929%。国家统计来源代码 BA:117；S15:6276_S12:6054 ；非ILO全球模型。"
+        },
+        "IRL": {
+          "value": 2.193,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=85.077%；国外出生=82.884%。国家统计来源代码 BA:772；R1:3513 ；非ILO全球模型。"
+        },
+        "NLD": {
+          "value": 14.512,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=90.245%；国外出生=75.733%。国家统计来源代码 BA:2236；R1:3513 ；非ILO全球模型。"
+        },
+        "DEU": {
+          "value": 14.355,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=89.475%；国外出生=75.12%。国家统计来源代码 BA:2242；R1:3513 ；非ILO全球模型。"
+        },
+        "CHE": {
+          "value": 7.88,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=90.326%；国外出生=82.446%。国家统计来源代码 BA:253；R1:3513 ；非ILO全球模型。"
+        },
+        "DNK": {
+          "value": 6.167,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=84.617%；国外出生=78.45%。国家统计来源代码 BA:2487；R1:3513 ；非ILO全球模型。"
+        },
+        "SWE": {
+          "value": 12.376,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=89.798%；国外出生=77.422%。国家统计来源代码 BA:2519；R1:3513 ；非ILO全球模型。"
+        },
+        "NOR": {
+          "value": 5.564,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=86.631%；国外出生=81.067%。国家统计来源代码 BA:2250；R1:3513 ；非ILO全球模型。"
+        },
+        "FIN": {
+          "value": 15.962,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=83.674%；国外出生=67.712%。国家统计来源代码 BA:2486；R1:3513 ；非ILO全球模型。"
+        },
+        "LUX": {
+          "value": 4.465,
+          "year": "2024",
+          "source": "ilo_migrant",
+          "reference": "EMP_DWAP_SEX_AGE_CBR_RT · AGE_AGGREGATE_Y25-54",
+          "status": "derived",
+          "note": "本国出生=88.007%；国外出生=83.542%。国家统计来源代码 BA:2261；R1:3513 ；非ILO全球模型。"
+        }
       }
     },
     {
@@ -4309,34 +5607,168 @@
     {
       "id": "life_satisfaction",
       "dimension": 15,
-      "label": "生活满意度",
+      "label": "总体生活评价（Cantril阶梯）",
       "unit": "0–10分",
       "direction": "high",
       "scope": "全国/地区",
       "sources": [
-        "well"
+        "well",
+        "whr_2026"
       ],
-      "definition": "一致调查量表的总体生活满意度，不等于个人匹配度。",
+      "definition": "WHR调查：受访者对自己整体生活的Cantril阶梯评价，三年均值，不等同每年满意度。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
-        "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "CHN": {
+          "value": 6.074,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 5.998–6.15（报告whiskers）。"
+        },
+        "HKG": {
+          "value": 5.569,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 5.49–5.648（报告whiskers）。"
+        },
+        "TWN": {
+          "value": 6.714,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.628–6.8（报告whiskers）。"
+        },
+        "SGP": {
+          "value": 6.585,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.497–6.674（报告whiskers）。"
+        },
+        "MYS": {
+          "value": 6.005,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 5.901–6.11（报告whiskers）。"
+        },
+        "USA": {
+          "value": 6.816,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.724–6.908（报告whiskers）。"
+        },
+        "CAN": {
+          "value": 6.741,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.656–6.826（报告whiskers）。"
+        },
+        "GBR": {
+          "value": 6.694,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.613–6.776（报告whiskers）。"
+        },
+        "AUS": {
+          "value": 6.916,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.833–6.999（报告whiskers）。"
+        },
+        "NZL": {
+          "value": 6.995,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.915–7.074（报告whiskers）。"
+        },
+        "IRL": {
+          "value": 6.928,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.839–7.018（报告whiskers）。"
+        },
+        "NLD": {
+          "value": 7.223,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 7.153–7.293（报告whiskers）。"
+        },
+        "DEU": {
+          "value": 6.882,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.789–6.975（报告whiskers）。"
+        },
+        "CHE": {
+          "value": 7.018,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.937–7.099（报告whiskers）。"
+        },
+        "DNK": {
+          "value": 7.539,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 7.446–7.631（报告whiskers）。"
+        },
+        "SWE": {
+          "value": 7.255,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 7.172–7.337（报告whiskers）。"
+        },
+        "NOR": {
+          "value": 7.242,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 7.156–7.327（报告whiskers）。"
+        },
+        "FIN": {
+          "value": 7.764,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 7.69–7.837（报告whiskers）。"
+        },
+        "LUX": {
+          "value": 7.063,
+          "year": "2023–2025",
+          "source": "whr_2026",
+          "reference": "Figure 2.1 · Life evaluation (3-year average)",
+          "status": "verified",
+          "note": "调查区间 6.971–7.154（报告whiskers）。"
+        }
       }
     },
     {
@@ -4657,29 +6089,128 @@
       "scope": "全国/地区",
       "sources": [
         "well",
-        "pension"
+        "pension",
+        "oecd_oldage"
       ],
-      "definition": "按同一相对贫困阈值计算老年人口比例。",
+      "definition": "65岁以上人口等值可支配收入低于全国中位数50%的比例；跨国年份不同。",
       "observations": {
         "CHN": null,
         "HKG": null,
         "TWN": null,
         "SGP": null,
         "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "USA": {
+          "value": 22.9,
+          "year": "2023",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "CAN": {
+          "value": 10.1,
+          "year": "2023",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "GBR": {
+          "value": 15.0,
+          "year": "2023",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "AUS": {
+          "value": 22.6,
+          "year": "2020",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "NZL": {
+          "value": 33.7,
+          "year": "2022",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "IRL": {
+          "value": 9.5,
+          "year": "2022",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "NLD": {
+          "value": 4.6,
+          "year": "2023",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "DEU": {
+          "value": 12.6,
+          "year": "2021",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "CHE": {
+          "value": 18.8,
+          "year": "2022",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "DNK": {
+          "value": 5.0,
+          "year": "2022",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "SWE": {
+          "value": 7.3,
+          "year": "2023",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "NOR": {
+          "value": 4.1,
+          "year": "2022",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "FIN": {
+          "value": 4.8,
+          "year": "2023",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        },
+        "LUX": {
+          "value": 7.0,
+          "year": "2022",
+          "source": "oecd_oldage",
+          "reference": "Tables 7.1–7.2 · All older people",
+          "status": "verified",
+          "note": "相对收入贫困，并非绝对贫困或养老金金额。"
+        }
       }
     },
     {
@@ -4757,62 +6288,309 @@
       "direction": "high",
       "scope": "全国/地区",
       "sources": [
-        "wjp"
+        "wjp",
+        "wjp_2026"
       ],
       "definition": "WJP综合法治评分；不代表未来政治稳定。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
+        "CHN": {
+          "value": 0.48,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "HKG": {
+          "value": 0.71,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
+        "SGP": {
+          "value": 0.79,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "MYS": {
+          "value": 0.57,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "USA": {
+          "value": 0.67,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "CAN": {
+          "value": 0.8,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "GBR": {
+          "value": 0.78,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "AUS": {
+          "value": 0.8,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "NZL": {
+          "value": 0.83,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "IRL": {
+          "value": 0.82,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "NLD": {
+          "value": 0.82,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "DEU": {
+          "value": 0.83,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
         "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "DNK": {
+          "value": 0.9,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "SWE": {
+          "value": 0.86,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "NOR": {
+          "value": 0.89,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "FIN": {
+          "value": 0.87,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        },
+        "LUX": {
+          "value": 0.83,
+          "year": "2026",
+          "source": "wjp_2026",
+          "reference": "pp.25–26 · Overall score",
+          "status": "verified",
+          "note": "报告两位小数；感知和专家调查。"
+        }
       }
     },
     {
       "id": "governance",
       "dimension": 17,
-      "label": "政府效能与政治稳定",
-      "unit": "指数",
+      "label": "政府效能与政治稳定（政府效能主值）",
+      "unit": "0–100分",
       "direction": "context",
       "scope": "全国/地区",
       "sources": [
-        "wgi"
+        "wgi",
+        "wb_wgi_scores"
       ],
-      "definition": "分别记录WGI政府效能与政治稳定，不做简单相加。",
+      "definition": "主值为WGI政府效能评分；同年政治稳定评分见记录说明；不相加，均为估计值。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
+        "CHN": {
+          "value": 65.11,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=66.00 / 100；感知型估计，而非风险概率。"
+        },
+        "HKG": {
+          "value": 83.84,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=79.19 / 100；感知型估计，而非风险概率。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "SGP": {
+          "value": 95.17,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=88.99 / 100；感知型估计，而非风险概率。"
+        },
+        "MYS": {
+          "value": 71.93,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=71.56 / 100；感知型估计，而非风险概率。"
+        },
+        "USA": {
+          "value": 76.72,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=60.31 / 100；感知型估计，而非风险概率。"
+        },
+        "CAN": {
+          "value": 88.31,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=79.80 / 100；感知型估计，而非风险概率。"
+        },
+        "GBR": {
+          "value": 77.58,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=70.68 / 100；感知型估计，而非风险概率。"
+        },
+        "AUS": {
+          "value": 88.19,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=79.29 / 100；感知型估计，而非风险概率。"
+        },
+        "NZL": {
+          "value": 90.68,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=86.31 / 100；感知型估计，而非风险概率。"
+        },
+        "IRL": {
+          "value": 85.72,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=78.71 / 100；感知型估计，而非风险概率。"
+        },
+        "NLD": {
+          "value": 87.96,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=74.97 / 100；感知型估计，而非风险概率。"
+        },
+        "DEU": {
+          "value": 82.84,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=69.26 / 100；感知型估计，而非风险概率。"
+        },
+        "CHE": {
+          "value": 92.64,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=85.22 / 100；感知型估计，而非风险概率。"
+        },
+        "DNK": {
+          "value": 92.44,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=79.47 / 100；感知型估计，而非风险概率。"
+        },
+        "SWE": {
+          "value": 89.54,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=80.55 / 100；感知型估计，而非风险概率。"
+        },
+        "NOR": {
+          "value": 90.0,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=84.52 / 100；感知型估计，而非风险概率。"
+        },
+        "FIN": {
+          "value": 92.08,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=82.34 / 100；感知型估计，而非风险概率。"
+        },
+        "LUX": {
+          "value": 92.81,
+          "year": "2025",
+          "source": "wb_wgi_scores",
+          "reference": "GOV_WGI_GE_SC / GOV_WGI_PV_SC",
+          "status": "verified",
+          "note": "政治稳定=86.51 / 100；感知型估计，而非风险概率。"
+        }
       }
     },
     {
@@ -4863,20 +6641,20 @@
       "definition": "老年人口占总人口比例，不能单独推断财政可持续性。",
       "observations": {
         "CHN": {
-          "value": 15,
+          "value": 14.9114314271952,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "HKG": {
-          "value": 24,
+          "value": 23.667320346627,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "TWN": {
           "value": 20.06,
@@ -4887,132 +6665,132 @@
           "note": "年底户籍登记口径。"
         },
         "SGP": {
-          "value": 14,
+          "value": 14.2110377720053,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "MYS": {
-          "value": 8,
+          "value": 8.03318142685505,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "USA": {
-          "value": 18,
+          "value": 18.387224828496,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "CAN": {
-          "value": 20,
+          "value": 20.2603673865917,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "GBR": {
-          "value": 20,
+          "value": 19.7026932546935,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "AUS": {
-          "value": 18,
+          "value": 18.0930147394386,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NZL": {
-          "value": 18,
+          "value": 17.6093066526984,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "IRL": {
-          "value": 16,
+          "value": 16.2081043488942,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NLD": {
-          "value": 21,
+          "value": 20.8687702211484,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "DEU": {
-          "value": 24,
+          "value": 23.7031981458429,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "CHE": {
-          "value": 20,
+          "value": 20.4321204316855,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "DNK": {
-          "value": 21,
+          "value": 21.1189674580971,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "SWE": {
-          "value": 21,
+          "value": 20.9127967529707,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "NOR": {
-          "value": 19,
+          "value": 19.080223244558,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "FIN": {
-          "value": 24,
+          "value": 24.2018896456272,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         },
         "LUX": {
-          "value": 16,
+          "value": 15.8123957037476,
           "year": "2025",
           "source": "wb_ageing",
-          "reference": "SP.POP.65UP.TO.ZS · World Bank 网页最新值",
+          "reference": "SP.POP.65UP.TO.ZS · WDI API",
           "status": "verified",
-          "note": "网页显示值为整数（四舍五入）；0不必然代表没有事件。"
+          "note": "WDI年度原始API数值；历史数据可能修订。"
         }
       }
     },
@@ -5029,25 +6807,151 @@
       ],
       "definition": "扣除通胀的人均GDP年增长；未来预测与历史分开。",
       "observations": {
-        "CHN": null,
-        "HKG": null,
+        "CHN": {
+          "value": 5.13829164137481,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "HKG": {
+          "value": 3.95548568707878,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
         "TWN": null,
-        "SGP": null,
-        "MYS": null,
-        "USA": null,
-        "CAN": null,
-        "GBR": null,
-        "AUS": null,
-        "NZL": null,
-        "IRL": null,
-        "NLD": null,
-        "DEU": null,
-        "CHE": null,
-        "DNK": null,
-        "SWE": null,
-        "NOR": null,
-        "FIN": null,
-        "LUX": null
+        "SGP": {
+          "value": 3.74871378758077,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "MYS": {
+          "value": 3.92255257222335,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "USA": {
+          "value": 1.62901328272834,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "CAN": {
+          "value": 0.901361823507102,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "GBR": {
+          "value": 0.992583461989454,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "AUS": {
+          "value": 0.0465016804666902,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "NZL": {
+          "value": -0.19182451888318,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "IRL": {
+          "value": 6.40393217159192,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "NLD": {
+          "value": 1.03895471008964,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "DEU": {
+          "value": 0.222298793412818,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "CHE": {
+          "value": 0.397004212402649,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "DNK": {
+          "value": 2.90045904357351,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "SWE": {
+          "value": 1.13932833710004,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "NOR": {
+          "value": 0.389901328423917,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "FIN": {
+          "value": 0.404858101447431,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        },
+        "LUX": {
+          "value": -0.74810524055323,
+          "year": "2025",
+          "source": "wb_growth",
+          "reference": "NY.GDP.PCAP.KD.ZG · WDI API",
+          "status": "verified",
+          "note": "WDI年度原始API数值；历史数据可能修订。"
+        }
       }
     },
     {
@@ -5183,5 +7087,10 @@
         "https://www.singstat.gov.sg/publication-resources/population-trends-2026"
       ]
     ]
+  },
+  "dataCoverageUpdate": {
+    "release": "2.3.0",
+    "reviewed": "2026-12-26",
+    "note": "本次新采数据见各记录；既有观测未全面重审。缺失为null，不估算。调查、模型、派生、跨年、历史记录需按定义使用。"
   }
 }
